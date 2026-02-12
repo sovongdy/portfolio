@@ -1,0 +1,19 @@
+import { createRouter, createWebHistory } from 'vue-router';
+import Dashboard from './views/Dashboard.vue';
+import ProfileEdit from './views/ProfileEdit.vue';
+import TimelineEdit from './views/TimelineEdit.vue';
+import PostsEdit from './views/PostsEdit.vue';
+import AchievementsEdit from './views/AchievementsEdit.vue';
+
+const routes = [
+    { path: '/', name: 'dashboard', component: Dashboard },
+    { path: '/profile', name: 'profile', component: ProfileEdit },
+    { path: '/timeline', name: 'timeline', component: TimelineEdit },
+    { path: '/posts', name: 'posts', component: PostsEdit },
+    { path: '/achivement', name: 'achivement', component: AchievementsEdit },
+];
+
+export default createRouter({
+    history: createWebHistory('/admin'),
+    routes,
+});
