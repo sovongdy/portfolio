@@ -37,7 +37,27 @@
                 <Field v-model="form.location" label="Location" />
                 <Field v-model="form.email" label="Email" type="email" />
                 <Field v-model="form.phone" label="Phone" />
-                <Field v-model="form.photo_url" label="Photo URL" placeholder="/images/my-photo.jpg or https://..." />
+                <div class="md:col-span-2">
+                    <label class="mb-1 block text-sm font-medium text-slate-700">Photo URLs (Slideshow)</label>
+                    <textarea
+                        v-model="form.photo_url"
+                        rows="4"
+                        placeholder="/images/photo-1.jpg&#10;/images/photo-2.jpg&#10;https://example.com/photo-3.jpg"
+                        class="w-full rounded-lg border-slate-300 text-sm focus:border-slate-500 focus:ring-slate-500"
+                    />
+                    <p class="mt-1 text-xs text-slate-500">Use one image URL per line, or comma-separated values.</p>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="mb-1 block text-sm font-medium text-slate-700">Photo Upload (Slideshow)</label>
+                    <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        @change="onPhotoFilesChange"
+                        class="w-full rounded-lg border-slate-300 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-slate-900 file:px-3 file:py-2 file:text-white focus:border-slate-500 focus:ring-slate-500"
+                    >
+                    <p class="mt-1 text-xs text-slate-500">Upload multiple photos (max 4MB each). Uploaded photos will be added to your slideshow.</p>
+                </div>
                 <Field v-model="form.logo_url" label="Logo URL" placeholder="/images/my-logo.png or https://..." />
                 <div>
                     <label class="mb-1 block text-sm font-medium text-slate-700">Logo Upload</label>
@@ -120,6 +140,7 @@ import api from '../api';
 
 const saving = ref(false);
 const logoFile = ref(null);
+const photoFiles = ref([]);
 const form = reactive({
     name: '',
     date_of_birth: '',
@@ -175,6 +196,10 @@ function addSocial() {
 
 function onLogoFileChange(event) {
     logoFile.value = event.target.files?.[0] ?? null;
+}
+
+function onPhotoFilesChange(event) {
+    photoFiles.value = Array.from(event.target.files ?? []);
 }
 
 async function load() {
@@ -239,11 +264,16 @@ async function save() {
             formData.append('logo_file', logoFile.value);
         }
 
+        photoFiles.value.forEach((file) => {
+            formData.append('photo_files[]', file);
+        });
+
         await api.post('/api/admin/profile', formData, {
             headers: { 'Content-Type': 'multipart/form-data' },
         });
 
         logoFile.value = null;
+        photoFiles.value = [];
         await load();
     } finally {
         saving.value = false;

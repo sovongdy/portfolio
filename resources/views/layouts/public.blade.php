@@ -78,8 +78,8 @@
         </div>
 
         <footer class="fixed inset-x-0 bottom-4 z-40 flex justify-center px-4">
-            <div class="flex w-full max-w-xl items-center justify-center rounded-2xl border border-white/70 bg-white/65 px-6 py-3 shadow-[0_10px_40px_rgba(15,23,42,0.14)] backdrop-blur-xl">
-                <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <div class="flex w-full max-w-3xl items-center justify-center rounded-2xl border border-white/70 bg-white/65 px-6 py-3 shadow-[0_10px_40px_rgba(15,23,42,0.14)] backdrop-blur-xl">
+                <div class="flex w-full flex-nowrap items-center justify-center gap-3 overflow-x-auto whitespace-nowrap">
                     @foreach(($profile?->socialLinks ?? []) as $link)
                         @php
                             $platform = strtolower(trim($link->platform ?? ''));
@@ -112,7 +112,7 @@
                             rel="noopener"
                             aria-label="{{ $link->platform }}"
                             title="{{ $link->platform }}"
-                            class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/80 shadow-sm transition hover:-translate-y-0.5 hover:bg-white"
+                            class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/80 bg-white/80 shadow-sm transition hover:-translate-y-0.5 hover:bg-white [&_svg]:h-6 [&_svg]:w-6"
                         >
                             @if($isGithub)
                                 <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current {{ $iconColorClass }}" aria-hidden="true">
@@ -135,8 +135,9 @@
                                     <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm8.5 1.75h-8.5A4 4 0 0 0 3.75 7.75v8.5a4 4 0 0 0 4 4h8.5a4 4 0 0 0 4-4v-8.5a4 4 0 0 0-4-4Zm-4.25 3.5a4.75 4.75 0 1 1 0 9.5 4.75 4.75 0 0 1 0-9.5Zm0 1.75a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-2a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/>
                                 </svg>
                             @elseif($isThreads)
-                                <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current {{ $iconColorClass }}" aria-hidden="true">
-                                    <path d="M14.98 10.72c-.22-1.34-1.16-2.2-2.73-2.45-2.24-.35-4.3.64-5.15 2.46-.66 1.43-.6 3.33.17 4.81.76 1.46 2.16 2.47 3.9 2.8 2.2.42 4.6-.3 5.83-1.76.8-.94 1.06-2.1.76-3.34-.2-.84-.62-1.55-1.23-2.05.08-.25.12-.51.12-.77 0-2.87-2.2-4.99-5.22-4.99-2.92 0-5.24 2.15-5.24 5.1 0 2.9 2.24 5.1 5.21 5.1 1.62 0 2.7-.63 3.21-1.86.2-.48.27-1.02.2-1.56-.66.03-1.38.18-2.06.45-.8.32-1.55.8-2.06 1.36-.7.76-.96 1.68-.73 2.58.25.96 1.02 1.67 2.12 1.95 1.3.32 2.56.03 3.46-.8.85-.8 1.24-1.98 1.08-3.3-.12-.99-.52-1.86-1.14-2.52Zm-2.25 7.1c-.66.58-1.58.78-2.54.54-.47-.12-.77-.38-.85-.69-.08-.32.04-.72.34-1.05.34-.38.88-.73 1.47-.97.48-.2.98-.31 1.44-.35.04.87-.21 1.57-.86 2.14Z"/>
+                                <svg viewBox="0 0 24 24" class="h-5 w-5 {{ $iconColorClass }}" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M8.6 9.6c.9-1.3 2.4-2 4.2-2 2.9 0 4.9 1.9 4.9 4.7 0 2.8-2.2 4.8-5.2 4.8-2.8 0-4.8-2-4.8-4.8 0-3 2.3-5.2 5.5-5.2 3.4 0 5.9 2.5 5.9 5.9"/>
+                                    <path d="M14.8 13.8c-.5.6-1.2 1-2.1 1-1.4 0-2.4-.9-2.4-2.2 0-1.3 1-2.2 2.5-2.2 1.2 0 2.1.6 2.4 1.6.2 1.1-.3 2.4-1.5 3.2"/>
                                 </svg>
                             @elseif($isX)
                                 <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current {{ $iconColorClass }}" aria-hidden="true">

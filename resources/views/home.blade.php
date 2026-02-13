@@ -86,12 +86,95 @@
         <div class="md:col-span-6 md:self-stretch">
             <div class="flex flex-col rounded-3xl border border-white/80 bg-white/70 p-5 shadow-[0_10px_35px_rgba(15,23,42,0.1)] backdrop-blur-xl md:h-full">
                 <p class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">My Photo</p>
-                <div class="overflow-hidden rounded-xl border border-slate-200 bg-slate-100 md:min-h-[420px] md:flex-1 lg:min-h-[520px]">
+                @php
+                    $photoUrls = collect(preg_split('/[\r\n,]+/', (string) ($profile?->photo_url ?? '')))
+                        ->map(fn ($url) => trim($url))
+                        ->filter()
+                        ->values();
+
+                    if ($photoUrls->isEmpty()) {
+                        $photoUrls = collect([asset('images/profile-placeholder.svg')]);
+                    }
+                @endphp
+                <div
+                    class="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100 md:min-h-[420px] md:flex-1 lg:min-h-[520px]"
+                    x-data="{
+                        photos: @js($photoUrls->all()),
+                        current: 0,
+                        timer: null,
+                        cols: 8,
+                        rows: 6,
+                        tiles: [],
+                        overlayFrom: '',
+                        checkerActive: false,
+                        checkerReveal: false,
+                        buildTiles() {
+                            const items = [];
+                            for (let r = 0; r < this.rows; r++) {
+                                for (let c = 0; c < this.cols; c++) {
+                                    const delay = ((r + c) % 2) * 140 + ((r * this.cols + c) * 18);
+                                    const posX = this.cols > 1 ? (c / (this.cols - 1)) * 100 : 0;
+                                    const posY = this.rows > 1 ? (r / (this.rows - 1)) * 100 : 0;
+                                    items.push({ r, c, delay, posX, posY });
+                                }
+                            }
+                            this.tiles = items;
+                        },
+                        tileStyle(tile) {
+                            return `
+                                left: ${(tile.c / this.cols) * 100}%;
+                                top: ${(tile.r / this.rows) * 100}%;
+                                width: ${100 / this.cols}%;
+                                height: ${100 / this.rows}%;
+                                background-image: url('${this.overlayFrom}');
+                                background-size: ${this.cols * 100}% ${this.rows * 100}%;
+                                background-position: ${tile.posX}% ${tile.posY}%;
+                                opacity: ${this.checkerReveal ? 0 : 1};
+                                transition-delay: ${tile.delay}ms;
+                            `;
+                        },
+                        nextSlide() {
+                            if (this.photos.length <= 1 || this.checkerActive) return;
+                            this.overlayFrom = this.photos[this.current];
+                            this.checkerActive = true;
+                            this.checkerReveal = false;
+                            this.current = (this.current + 1) % this.photos.length;
+                            setTimeout(() => {
+                                this.checkerReveal = false;
+                                requestAnimationFrame(() => {
+                                    this.checkerReveal = true;
+                                });
+                            }, 20);
+                            setTimeout(() => {
+                                this.checkerActive = false;
+                            }, 1700);
+                        },
+                        start() {
+                            if (this.photos.length <= 1) return;
+                            this.timer = setInterval(() => {
+                                this.nextSlide();
+                            }, 10000);
+                        },
+                        init() {
+                            this.buildTiles();
+                            this.start();
+                        }
+                    }"
+                >
                     <img
-                        src="{{ $profile?->photo_url ?: asset('images/profile-placeholder.svg') }}"
+                        :src="photos[current]"
                         alt="{{ ($profile->name ?? 'Profile') . ' photo' }}"
-                        class="h-full w-full object-cover"
+                        class="absolute inset-0 h-full w-full object-cover"
                     >
+
+                    <div x-show="checkerActive" class="absolute inset-0 pointer-events-none">
+                        <template x-for="(tile, index) in tiles" :key="index">
+                            <div
+                                class="absolute transition-opacity duration-700 ease-out"
+                                :style="tileStyle(tile)"
+                            ></div>
+                        </template>
+                    </div>
                 </div>
             </div>
         </div>
