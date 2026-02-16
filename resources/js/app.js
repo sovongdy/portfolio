@@ -16,11 +16,22 @@ if (window.location.pathname === '/') {
         navTabs.forEach((tab) => {
             const isActive = tab.dataset.navTarget === sectionId;
             tab.classList.toggle('bg-white/80', isActive);
-            tab.classList.toggle('text-sky-600', isActive);
+            tab.classList.toggle('text-cyan-500', isActive);
+            tab.classList.toggle('!text-cyan-500', isActive);
             tab.classList.toggle('ring-1', isActive);
             tab.classList.toggle('ring-white/70', isActive);
             tab.classList.toggle('shadow-sm', isActive);
             tab.classList.toggle('text-slate-600', !isActive);
+            tab.classList.toggle('!text-slate-600', !isActive);
+
+            tab.classList.toggle('dark:bg-slate-800', isActive);
+            tab.classList.toggle('dark:text-cyan-300', isActive);
+            tab.classList.toggle('dark:!text-cyan-300', isActive);
+            tab.classList.toggle('dark:ring-slate-700', isActive);
+            tab.classList.toggle('dark:text-slate-300', !isActive);
+            tab.classList.toggle('dark:!text-slate-300', !isActive);
+            tab.classList.toggle('dark:hover:bg-slate-800', !isActive);
+            tab.classList.toggle('dark:hover:text-white', !isActive);
         });
     };
 
@@ -110,3 +121,4 @@ if (window.location.pathname === '/') {
         updateActiveFromScroll();
     });
 }
+

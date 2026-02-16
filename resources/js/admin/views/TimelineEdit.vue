@@ -1,35 +1,31 @@
 <template>
-    <section class="space-y-8">
-        <div>
-            <h2 class="text-2xl font-bold tracking-tight text-slate-900">Timeline Manager</h2>
+    <section class="space-y-6">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Resume Builder</p>
+            <h2 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Timeline Manager</h2>
             <p class="mt-2 text-sm text-slate-600">Manage work experiences and education history.</p>
         </div>
 
-        <div class="grid gap-8 xl:grid-cols-2">
-            <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="grid gap-6 xl:grid-cols-2">
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
                 <div class="mb-4 flex items-center justify-between">
-                    <h3 class="text-lg font-semibold">Work Experience</h3>
-                    <button
-                        type="button"
-                        @click="resetExperience"
-                        class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
-                    >
-                        New
-                    </button>
+                    <h3 class="text-xl font-semibold text-slate-900">Work Experience</h3>
+                    <button type="button" @click="resetExperience" class="ios-btn-secondary">New</button>
                 </div>
 
                 <form class="space-y-3" @submit.prevent="saveExperience">
-                    <input v-model="experienceForm.role" placeholder="Role" class="w-full rounded-lg border-slate-300 text-sm">
-                    <input v-model="experienceForm.company" placeholder="Company" class="w-full rounded-lg border-slate-300 text-sm">
-                    <input v-model="experienceForm.location" placeholder="Location" class="w-full rounded-lg border-slate-300 text-sm">
+                    <input v-model="experienceForm.role" placeholder="Role" class="ios-input w-full">
+                    <input v-model="experienceForm.company" placeholder="Company" class="ios-input w-full">
+                    <input v-model="experienceForm.location" placeholder="Location" class="ios-input w-full">
                     <div class="grid grid-cols-2 gap-3">
-                        <input v-model="experienceForm.start_date" type="date" class="rounded-lg border-slate-300 text-sm">
-                        <input v-model="experienceForm.end_date" type="date" class="rounded-lg border-slate-300 text-sm">
+                        <input v-model="experienceForm.start_date" type="date" class="ios-input">
+                        <input v-model="experienceForm.end_date" type="date" class="ios-input">
                     </div>
-                    <label class="flex items-center gap-2 text-sm text-slate-700">
-                        <input v-model="experienceForm.is_current" type="checkbox" class="rounded border-slate-300 text-slate-900">
+                    <label class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700">
+                        <input v-model="experienceForm.is_current" type="checkbox" class="rounded border-slate-300 text-slate-700">
                         Current role
                     </label>
+
                     <QuillEditor
                         class="timeline-editor"
                         :key="experienceEditorKey"
@@ -39,48 +35,44 @@
                         theme="snow"
                         placeholder="Describe your experience..."
                     />
-                    <button class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
+
+                    <button class="ios-btn-primary w-full sm:w-auto">
                         {{ experienceForm.id ? 'Update' : 'Create' }} Experience
                     </button>
                 </form>
 
                 <div class="mt-6 space-y-3">
-                    <div v-for="item in experiences" :key="item.id" class="rounded-xl border border-slate-200 p-4">
+                    <div v-for="item in experiences" :key="item.id" class="rounded-2xl border border-slate-200/80 bg-white p-4">
                         <h4 class="font-semibold text-slate-900">{{ item.role }} - {{ item.company }}</h4>
                         <p class="text-sm text-slate-500">{{ formatTimelinePeriod(item.start_date, item.end_date, item.is_current) }}</p>
                         <div class="mt-3 flex gap-2">
-                            <button @click="editExperience(item)" class="rounded border border-slate-300 px-3 py-1 text-xs text-slate-700">Edit</button>
-                            <button @click="removeExperience(item.id)" class="rounded border border-rose-300 px-3 py-1 text-xs text-rose-700">Delete</button>
+                            <button @click="editExperience(item)" class="ios-btn-secondary">Edit</button>
+                            <button @click="removeExperience(item.id)" class="ios-btn-danger">Delete</button>
                         </div>
                     </div>
                 </div>
             </article>
 
-            <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
                 <div class="mb-4 flex items-center justify-between">
-                    <h3 class="text-lg font-semibold">Education</h3>
-                    <button
-                        type="button"
-                        @click="resetEducation"
-                        class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
-                    >
-                        New
-                    </button>
+                    <h3 class="text-xl font-semibold text-slate-900">Education</h3>
+                    <button type="button" @click="resetEducation" class="ios-btn-secondary">New</button>
                 </div>
 
                 <form class="space-y-3" @submit.prevent="saveEducation">
-                    <input v-model="educationForm.school" placeholder="School" class="w-full rounded-lg border-slate-300 text-sm">
-                    <input v-model="educationForm.degree" placeholder="Degree" class="w-full rounded-lg border-slate-300 text-sm">
-                    <input v-model="educationForm.field_of_study" placeholder="Field of Study" class="w-full rounded-lg border-slate-300 text-sm">
-                    <input v-model="educationForm.location" placeholder="Location" class="w-full rounded-lg border-slate-300 text-sm">
+                    <input v-model="educationForm.school" placeholder="School" class="ios-input w-full">
+                    <input v-model="educationForm.degree" placeholder="Degree" class="ios-input w-full">
+                    <input v-model="educationForm.field_of_study" placeholder="Field of Study" class="ios-input w-full">
+                    <input v-model="educationForm.location" placeholder="Location" class="ios-input w-full">
                     <div class="grid grid-cols-2 gap-3">
-                        <input v-model="educationForm.start_date" type="date" class="rounded-lg border-slate-300 text-sm">
-                        <input v-model="educationForm.end_date" type="date" class="rounded-lg border-slate-300 text-sm">
+                        <input v-model="educationForm.start_date" type="date" class="ios-input">
+                        <input v-model="educationForm.end_date" type="date" class="ios-input">
                     </div>
-                    <label class="flex items-center gap-2 text-sm text-slate-700">
-                        <input v-model="educationForm.is_current" type="checkbox" class="rounded border-slate-300 text-slate-900">
+                    <label class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700">
+                        <input v-model="educationForm.is_current" type="checkbox" class="rounded border-slate-300 text-slate-700">
                         Currently studying
                     </label>
+
                     <QuillEditor
                         class="timeline-editor"
                         :key="educationEditorKey"
@@ -90,18 +82,19 @@
                         theme="snow"
                         placeholder="Describe your education..."
                     />
-                    <button class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
+
+                    <button class="ios-btn-primary w-full sm:w-auto">
                         {{ educationForm.id ? 'Update' : 'Create' }} Education
                     </button>
                 </form>
 
                 <div class="mt-6 space-y-3">
-                    <div v-for="item in educations" :key="item.id" class="rounded-xl border border-slate-200 p-4">
+                    <div v-for="item in educations" :key="item.id" class="rounded-2xl border border-slate-200/80 bg-white p-4">
                         <h4 class="font-semibold text-slate-900">{{ item.degree || 'Education' }} - {{ item.school }}</h4>
                         <p class="text-sm text-slate-500">{{ formatTimelinePeriod(item.start_date, item.end_date, item.is_current) }}</p>
                         <div class="mt-3 flex gap-2">
-                            <button @click="editEducation(item)" class="rounded border border-slate-300 px-3 py-1 text-xs text-slate-700">Edit</button>
-                            <button @click="removeEducation(item.id)" class="rounded border border-rose-300 px-3 py-1 text-xs text-rose-700">Delete</button>
+                            <button @click="editEducation(item)" class="ios-btn-secondary">Edit</button>
+                            <button @click="removeEducation(item.id)" class="ios-btn-danger">Delete</button>
                         </div>
                     </div>
                 </div>
@@ -262,6 +255,55 @@ onMounted(load);
 </script>
 
 <style scoped>
+.ios-input {
+    border-radius: 0.9rem;
+    border: 1px solid rgb(203 213 225 / 0.9);
+    background: rgb(255 255 255 / 0.92);
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+    color: rgb(30 41 59);
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.ios-input:focus {
+    border-color: rgb(6 182 212);
+    box-shadow: 0 0 0 3px rgb(6 182 212 / 0.18);
+}
+
+.ios-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.95rem;
+    background: linear-gradient(135deg, rgb(6 182 212), rgb(20 184 166));
+    padding: 0.7rem 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    box-shadow: 0 10px 18px rgb(6 182 212 / 0.28);
+}
+
+.ios-btn-secondary {
+    border-radius: 0.9rem;
+    border: 1px solid rgb(226 232 240);
+    background: rgb(248 250 252);
+    padding: 0.45rem 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: rgb(51 65 85);
+}
+
+.ios-btn-danger {
+    border-radius: 0.8rem;
+    border: 1px solid rgb(254 205 211);
+    background: rgb(255 241 242);
+    padding: 0.45rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: rgb(190 24 93);
+}
+
 :deep(.timeline-editor .ql-toolbar.ql-snow) {
     border: 1px solid rgb(203 213 225);
     border-bottom: 0;
@@ -290,18 +332,17 @@ onMounted(load);
     font-style: normal;
 }
 
-:deep(.timeline-editor .ql-formats button),
-:deep(.timeline-editor .ql-formats .ql-picker-label) {
-    border-radius: 0.45rem;
-}
-
-:deep(.timeline-editor .ql-formats button:hover),
-:deep(.timeline-editor .ql-formats .ql-picker-label:hover) {
-    background: rgb(226 232 240);
-}
-
 :deep(.timeline-editor .ql-container.ql-snow:focus-within) {
-    border-color: rgb(14 165 233);
-    box-shadow: 0 0 0 3px rgb(14 165 233 / 0.15);
+    border-color: rgb(6 182 212);
+    box-shadow: 0 0 0 3px rgb(6 182 212 / 0.18);
 }
 </style>
+
+
+
+
+
+
+
+
+

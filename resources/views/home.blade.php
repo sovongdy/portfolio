@@ -18,66 +18,66 @@
                 @endif
             </div>
             <p class="mt-8 max-w-2xl break-words leading-7 text-slate-700 [overflow-wrap:anywhere]">{{ $profile->bio ?? 'Add your bio from admin panel.' }}</p>
-            <div class="relative mt-8 overflow-hidden rounded-[1.75rem] border border-sky-100/90 bg-gradient-to-br from-sky-50/95 via-white to-indigo-50/80 p-6 shadow-[0_16px_45px_rgba(15,23,42,0.12)]">
-                <div class="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-cyan-200/45 blur-3xl"></div>
-                <div class="pointer-events-none absolute -bottom-14 -left-8 h-28 w-28 rounded-full bg-indigo-200/45 blur-3xl"></div>
+            <div class="relative mt-8 overflow-hidden rounded-[1.75rem] border border-sky-100/90 bg-gradient-to-br from-sky-50/95 via-white to-indigo-50/80 p-6 shadow-[0_16px_45px_rgba(15,23,42,0.12)] dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/45">
+                <div class="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-cyan-200/45 blur-3xl dark:bg-cyan-500/15"></div>
+                <div class="pointer-events-none absolute -bottom-14 -left-8 h-28 w-28 rounded-full bg-indigo-200/45 blur-3xl dark:bg-indigo-500/15"></div>
 
                 <div class="relative z-10">
-                    <h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-600">Personal Information</h2>
+                    <h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-600 dark:text-slate-300">Personal Information</h2>
                     <div class="mt-5 grid gap-3 text-sm sm:grid-cols-2">
-                        <div class="rounded-2xl border border-white/80 bg-white/75 p-3 shadow-sm">
-                            <p class="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-slate-500">
+                        <div class="rounded-2xl border border-white/80 bg-white/75 p-3 shadow-sm dark:border-slate-700 dark:bg-slate-800/70">
+                            <p class="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
                                 <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-sky-100 text-sky-600">
                                     <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-current"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
                                 </span>
                                 Name
                             </p>
-                            <p class="mt-2 break-words font-medium text-slate-800 [overflow-wrap:anywhere]">{{ $profile->name ?? '-' }}</p>
+                            <p class="mt-2 break-words font-medium text-slate-800 [overflow-wrap:anywhere] dark:text-slate-100">{{ $profile->name ?? '-' }}</p>
                         </div>
-                        <div class="rounded-2xl border border-white/80 bg-white/75 p-3 shadow-sm">
-                            <p class="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-slate-500">
+                        <div class="rounded-2xl border border-white/80 bg-white/75 p-3 shadow-sm dark:border-slate-700 dark:bg-slate-800/70">
+                            <p class="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
                                 <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600">
                                     <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-current"><path d="M7 2v2H5a2 2 0 0 0-2 2v2h18V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2Zm14 8H3v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2Zm-9 3h4v4h-4Z"/></svg>
                                 </span>
                                 Date of Birth
                             </p>
-                            <p class="mt-2 font-medium text-slate-800">{{ optional($profile?->date_of_birth)->format('d M Y') ?? '-' }}</p>
+                            <p class="mt-2 font-medium text-slate-800 dark:text-slate-100">{{ optional($profile?->date_of_birth)->format('d M Y') ?? '-' }}</p>
                         </div>
-                        <div class="rounded-2xl border border-white/80 bg-white/75 p-3 shadow-sm">
-                            <p class="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-slate-500">
+                        <div class="rounded-2xl border border-white/80 bg-white/75 p-3 shadow-sm dark:border-slate-700 dark:bg-slate-800/70">
+                            <p class="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
                                 <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-rose-100 text-rose-600">
                                     <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-current"><path d="M12 21s-6.7-4.35-9.33-8.15A5.5 5.5 0 0 1 12 6.2a5.5 5.5 0 0 1 9.33 6.65C18.7 16.65 12 21 12 21Z"/></svg>
                                 </span>
                                 Marital Status
                             </p>
-                            <p class="mt-2 font-medium text-slate-800">{{ $profile?->marital_status ?? '-' }}</p>
+                            <p class="mt-2 font-medium text-slate-800 dark:text-slate-100">{{ $profile?->marital_status ?? '-' }}</p>
                         </div>
-                        <div class="rounded-2xl border border-white/80 bg-white/75 p-3 shadow-sm">
-                            <p class="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-slate-500">
+                        <div class="rounded-2xl border border-white/80 bg-white/75 p-3 shadow-sm dark:border-slate-700 dark:bg-slate-800/70">
+                            <p class="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
                                 <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-violet-100 text-violet-600">
                                     <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-current"><path d="M12 2a7 7 0 0 1 4 12.74V22h-2v-4h-4v4H8v-7.26A7 7 0 0 1 12 2Zm0 2a5 5 0 1 0 5 5 5 5 0 0 0-5-5Z"/></svg>
                                 </span>
                                 Gender
                             </p>
-                            <p class="mt-2 font-medium text-slate-800">{{ $profile?->gender ?? '-' }}</p>
+                            <p class="mt-2 font-medium text-slate-800 dark:text-slate-100">{{ $profile?->gender ?? '-' }}</p>
                         </div>
-                        <div class="rounded-2xl border border-white/80 bg-white/75 p-3 shadow-sm">
-                            <p class="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-slate-500">
+                        <div class="rounded-2xl border border-white/80 bg-white/75 p-3 shadow-sm dark:border-slate-700 dark:bg-slate-800/70">
+                            <p class="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
                                 <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600">
                                     <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-current"><path d="M12 2a8 8 0 0 0-8 8c0 5.52 8 12 8 12s8-6.48 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 3-3 3 3 0 0 1-3 3Z"/></svg>
                                 </span>
                                 Place of Birth
                             </p>
-                            <p class="mt-2 break-words font-medium text-slate-800 [overflow-wrap:anywhere]">{{ $profile?->place_of_birth ?? '-' }}</p>
+                            <p class="mt-2 break-words font-medium text-slate-800 [overflow-wrap:anywhere] dark:text-slate-100">{{ $profile?->place_of_birth ?? '-' }}</p>
                         </div>
-                        <div class="rounded-2xl border border-white/80 bg-white/75 p-3 shadow-sm">
-                            <p class="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-slate-500">
+                        <div class="rounded-2xl border border-white/80 bg-white/75 p-3 shadow-sm dark:border-slate-700 dark:bg-slate-800/70">
+                            <p class="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
                                 <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-amber-100 text-amber-600">
                                     <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-current"><path d="M12 3 3 9v12h18V9Zm-1 15H7v-4h4Zm6 0h-4v-7H7v7H5v-8.5L12 5l7 4.5Z"/></svg>
                                 </span>
                                 Current Address
                             </p>
-                            <p class="mt-2 break-words font-medium text-slate-800 [overflow-wrap:anywhere]">{{ $profile?->current_address ?? '-' }}</p>
+                            <p class="mt-2 break-words font-medium text-slate-800 [overflow-wrap:anywhere] dark:text-slate-100">{{ $profile?->current_address ?? '-' }}</p>
                         </div>
                     </div>
                 </div>
@@ -195,33 +195,33 @@
                 @php
                     $timelineThemes = [
                         [
-                            'card' => 'border-sky-100/90 bg-gradient-to-br from-sky-50/95 via-white to-cyan-50/75',
-                            'badge' => 'border-sky-200 bg-sky-100/80 text-sky-700',
-                            'icon' => 'bg-sky-500/10 text-sky-600',
+                            'card' => 'border-sky-100/90 bg-gradient-to-br from-sky-50/95 via-white to-cyan-50/75 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-sky-950/40',
+                            'badge' => 'border-sky-200 bg-sky-100/80 text-sky-700 dark:border-sky-900/60 dark:bg-sky-950/50 dark:text-sky-300',
+                            'icon' => 'bg-sky-500/10 text-sky-600 dark:bg-sky-500/20 dark:text-sky-300',
                             'dot' => 'bg-sky-500',
                         ],
                         [
-                            'card' => 'border-indigo-100/90 bg-gradient-to-br from-indigo-50/90 via-white to-violet-50/70',
-                            'badge' => 'border-indigo-200 bg-indigo-100/80 text-indigo-700',
-                            'icon' => 'bg-indigo-500/10 text-indigo-600',
+                            'card' => 'border-indigo-100/90 bg-gradient-to-br from-indigo-50/90 via-white to-violet-50/70 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/45',
+                            'badge' => 'border-indigo-200 bg-indigo-100/80 text-indigo-700 dark:border-indigo-900/60 dark:bg-indigo-950/50 dark:text-indigo-300',
+                            'icon' => 'bg-indigo-500/10 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300',
                             'dot' => 'bg-indigo-500',
                         ],
                         [
-                            'card' => 'border-emerald-100/90 bg-gradient-to-br from-emerald-50/95 via-white to-teal-50/75',
-                            'badge' => 'border-emerald-200 bg-emerald-100/80 text-emerald-700',
-                            'icon' => 'bg-emerald-500/10 text-emerald-600',
+                            'card' => 'border-emerald-100/90 bg-gradient-to-br from-emerald-50/95 via-white to-teal-50/75 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/45',
+                            'badge' => 'border-emerald-200 bg-emerald-100/80 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-300',
+                            'icon' => 'bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-300',
                             'dot' => 'bg-emerald-500',
                         ],
                         [
-                            'card' => 'border-amber-100/90 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70',
-                            'badge' => 'border-amber-200 bg-amber-100/80 text-amber-700',
-                            'icon' => 'bg-amber-500/10 text-amber-600',
+                            'card' => 'border-amber-100/90 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-amber-950/45',
+                            'badge' => 'border-amber-200 bg-amber-100/80 text-amber-700 dark:border-amber-900/60 dark:bg-amber-950/50 dark:text-amber-300',
+                            'icon' => 'bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-300',
                             'dot' => 'bg-amber-500',
                         ],
                         [
-                            'card' => 'border-rose-100/90 bg-gradient-to-br from-rose-50/90 via-white to-pink-50/70',
-                            'badge' => 'border-rose-200 bg-rose-100/80 text-rose-700',
-                            'icon' => 'bg-rose-500/10 text-rose-600',
+                            'card' => 'border-rose-100/90 bg-gradient-to-br from-rose-50/90 via-white to-pink-50/70 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-rose-950/45',
+                            'badge' => 'border-rose-200 bg-rose-100/80 text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300',
+                            'icon' => 'bg-rose-500/10 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300',
                             'dot' => 'bg-rose-500',
                         ],
                     ];
@@ -379,11 +379,11 @@
 
         @php
             $blogThemes = [
-                'border-sky-100/90 bg-gradient-to-br from-sky-50/95 via-white to-cyan-50/75',
-                'border-indigo-100/90 bg-gradient-to-br from-indigo-50/90 via-white to-violet-50/70',
-                'border-emerald-100/90 bg-gradient-to-br from-emerald-50/95 via-white to-teal-50/75',
-                'border-amber-100/90 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70',
-                'border-rose-100/90 bg-gradient-to-br from-rose-50/90 via-white to-pink-50/70',
+                'border-sky-100/90 bg-gradient-to-br from-sky-50/95 via-white to-cyan-50/75 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-sky-950/40',
+                'border-indigo-100/90 bg-gradient-to-br from-indigo-50/90 via-white to-violet-50/70 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/40',
+                'border-emerald-100/90 bg-gradient-to-br from-emerald-50/95 via-white to-teal-50/75 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/40',
+                'border-amber-100/90 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-amber-950/40',
+                'border-rose-100/90 bg-gradient-to-br from-rose-50/90 via-white to-pink-50/70 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-rose-950/40',
             ];
         @endphp
         <div class="mt-10 grid gap-4 md:grid-cols-3">

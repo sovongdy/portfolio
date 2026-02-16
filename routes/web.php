@@ -10,9 +10,9 @@ Route::redirect('/resume', '/#resume')->name('resume');
 Route::redirect('/blog', '/#blog')->name('blog.index');
 Route::get('/blog/{post:slug}', [BlogController::class, 'show'])->name('blog.show');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::redirect('/dashboard', '/admin')
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
 
 Route::view('/admin/{any?}', 'admin')
     ->where('any', '.*')

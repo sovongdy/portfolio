@@ -11,11 +11,11 @@
 
     @php
         $blogThemes = [
-            'border-sky-100/90 bg-gradient-to-br from-sky-50/95 via-white to-cyan-50/75',
-            'border-indigo-100/90 bg-gradient-to-br from-indigo-50/90 via-white to-violet-50/70',
-            'border-emerald-100/90 bg-gradient-to-br from-emerald-50/95 via-white to-teal-50/75',
-            'border-amber-100/90 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70',
-            'border-rose-100/90 bg-gradient-to-br from-rose-50/90 via-white to-pink-50/70',
+            'border-sky-100/90 bg-gradient-to-br from-sky-50/95 via-white to-cyan-50/75 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-sky-950/40',
+            'border-indigo-100/90 bg-gradient-to-br from-indigo-50/90 via-white to-violet-50/70 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/40',
+            'border-emerald-100/90 bg-gradient-to-br from-emerald-50/95 via-white to-teal-50/75 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/40',
+            'border-amber-100/90 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-amber-950/40',
+            'border-rose-100/90 bg-gradient-to-br from-rose-50/90 via-white to-pink-50/70 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-rose-950/40',
         ];
     @endphp
     <section class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
