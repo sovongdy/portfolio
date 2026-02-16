@@ -97,7 +97,7 @@
                     }
                 @endphp
                 <div
-                    class="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100 md:min-h-[420px] md:flex-1 lg:min-h-[520px]"
+                    class="relative min-h-[300px] overflow-hidden rounded-xl border border-slate-200 bg-slate-100 sm:min-h-[360px] md:min-h-[420px] md:flex-1 lg:min-h-[520px]"
                     x-data="{
                         photos: @js($photoUrls->all()),
                         current: 0,

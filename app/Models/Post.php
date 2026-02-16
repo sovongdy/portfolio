@@ -16,6 +16,7 @@ class Post extends Model
         'title',
         'slug',
         'excerpt',
+        'image_url',
         'content',
         'status',
         'published_at',

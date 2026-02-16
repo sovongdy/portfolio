@@ -11,6 +11,18 @@
                     <input v-model="form.title" placeholder="Title" class="w-full rounded-lg border-slate-300 text-sm">
                     <input v-model="form.slug" placeholder="Slug (optional)" class="w-full rounded-lg border-slate-300 text-sm">
                     <textarea v-model="form.excerpt" rows="2" placeholder="Excerpt" class="w-full rounded-lg border-slate-300 text-sm" />
+                    <textarea v-model="form.image_url" rows="3" placeholder="Image URLs (one per line or comma-separated)" class="w-full rounded-lg border-slate-300 text-sm" />
+                    <div>
+                        <label class="mb-1 block text-sm font-medium text-slate-700">Image Uploads</label>
+                        <input
+                            type="file"
+                            accept="image/*"
+                            multiple
+                            @change="onImageFilesChange"
+                            class="w-full rounded-lg border-slate-300 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-slate-900 file:px-3 file:py-2 file:text-white"
+                        >
+                        <p class="mt-1 text-xs text-slate-500">Upload multiple images (max 4MB each). Uploaded images are added to the list.</p>
+                    </div>
                     <textarea v-model="form.content" rows="10" placeholder="Content" class="w-full rounded-lg border-slate-300 text-sm" />
                     <div class="grid gap-3 sm:grid-cols-2">
                         <select v-model="form.status" class="rounded-lg border-slate-300 text-sm">
@@ -57,12 +69,14 @@ import { onMounted, ref } from 'vue';
 import api from '../api';
 
 const posts = ref([]);
+const imageFiles = ref([]);
 
 const initialState = {
     id: null,
     title: '',
     slug: '',
     excerpt: '',
+    image_url: '',
     content: '',
     status: 'draft',
     published_at: '',
@@ -85,6 +99,7 @@ const load = async () => {
 
 const resetForm = () => {
     form.value = { ...initialState };
+    imageFiles.value = [];
 };
 
 const edit = (post) => {
@@ -92,18 +107,40 @@ const edit = (post) => {
         ...post,
         published_at: normalizeDateTimeLocal(post.published_at),
     };
+    imageFiles.value = [];
+};
+
+const onImageFilesChange = (event) => {
+    imageFiles.value = Array.from(event.target.files ?? []);
 };
 
 const save = async () => {
-    const payload = {
-        ...form.value,
-        published_at: form.value.published_at ? form.value.published_at.replace('T', ' ') + ':00' : null,
-    };
+    const formData = new FormData();
+    if (form.value.id) {
+        formData.append('_method', 'PUT');
+    }
+
+    formData.append('title', form.value.title ?? '');
+    formData.append('slug', form.value.slug ?? '');
+    formData.append('excerpt', form.value.excerpt ?? '');
+    formData.append('image_url', form.value.image_url ?? '');
+    formData.append('content', form.value.content ?? '');
+    formData.append('status', form.value.status ?? 'draft');
+    formData.append(
+        'published_at',
+        form.value.published_at ? `${form.value.published_at.replace('T', ' ')}:00` : ''
+    );
+
+    imageFiles.value.forEach((file) => formData.append('image_files[]', file));
 
     if (form.value.id) {
-        await api.put(`/api/admin/posts/${form.value.id}`, payload);
+        await api.post(`/api/admin/posts/${form.value.id}`, formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+        });
     } else {
-        await api.post('/api/admin/posts', payload);
+        await api.post('/api/admin/posts', formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+        });
     }
 
     resetForm();
