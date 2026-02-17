@@ -9,7 +9,7 @@ class ResumeController extends Controller
 {
     public function __invoke(): View
     {
-        $profile = Profile::with(['socialLinks', 'experiences', 'educations'])->find(1);
+        $profile = Profile::with(['socialLinks', 'experiences', 'educations', 'certificates'])->find(1);
 
         $timeline = collect();
 
@@ -48,6 +48,7 @@ class ResumeController extends Controller
         return view('resume', [
             'profile' => $profile,
             'timeline' => $timeline,
+            'certificates' => $profile?->certificates?->values() ?? collect(),
         ]);
     }
 }

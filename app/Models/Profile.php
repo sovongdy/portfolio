@@ -58,4 +58,9 @@ class Profile extends Model
     {
         return $this->hasMany(Achievement::class)->orderBy('sort_order')->latest('achieved_at');
     }
+
+    public function certificates(): HasMany
+    {
+        return $this->hasMany(Certificate::class)->orderByDesc('issued_at')->orderBy('sort_order');
+    }
 }

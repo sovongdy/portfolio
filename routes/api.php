@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\AchievementController;
+use App\Http\Controllers\Admin\CertificateController;
 use App\Http\Controllers\Admin\EducationController;
 use App\Http\Controllers\Admin\ExperienceController;
 use App\Http\Controllers\Admin\PostController;
@@ -20,5 +21,6 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('educations', EducationController::class);
         Route::apiResource('posts', PostController::class);
         Route::apiResource('achievements', AchievementController::class);
+        Route::apiResource('certificates', CertificateController::class);
     });
 });

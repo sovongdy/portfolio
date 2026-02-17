@@ -135,4 +135,131 @@
             </div>
         </div>
     </section>
+
+    <section class="mt-14">
+        <div class="mx-auto max-w-5xl">
+            <div class="mb-7 text-center">
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-500">Credentials</p>
+                <h2 class="mt-2 text-3xl font-bold tracking-tight">Certificates</h2>
+                <p class="mt-2 text-slate-600 dark:text-slate-300">Professional certifications and validated learning milestones.</p>
+            </div>
+
+            @php
+                $certificateThemes = [
+                    'border-cyan-100/90 bg-gradient-to-br from-cyan-50/95 via-white to-sky-50/80 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-cyan-950/40',
+                    'border-indigo-100/90 bg-gradient-to-br from-indigo-50/90 via-white to-violet-50/75 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/40',
+                    'border-emerald-100/90 bg-gradient-to-br from-emerald-50/95 via-white to-teal-50/80 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/40',
+                    'border-amber-100/90 bg-gradient-to-br from-amber-50/95 via-white to-orange-50/80 dark:border-slate-700 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-amber-950/40',
+                ];
+            @endphp
+
+            @php
+                $certificateSlides = $certificates->values()->chunk(2);
+            @endphp
+
+            @if($certificateSlides->isNotEmpty())
+                <div
+                    x-data="{
+                        active: 0,
+                        total: {{ $certificateSlides->count() }},
+                        timer: null,
+                        start() {
+                            if (this.total <= 1) return;
+                            this.timer = setInterval(() => this.next(), 6000);
+                        },
+                        stop() {
+                            if (this.timer) clearInterval(this.timer);
+                        },
+                        next() {
+                            this.active = (this.active + 1) % this.total;
+                        },
+                        prev() {
+                            this.active = (this.active - 1 + this.total) % this.total;
+                        }
+                    }"
+                    x-init="start()"
+                    @mouseenter="stop()"
+                    @mouseleave="start()"
+                    class="relative"
+                >
+                    <div class="overflow-hidden">
+                        <div class="flex transition-transform duration-500 ease-out" :style="`transform: translateX(-${active * 100}%);`">
+                            @foreach($certificateSlides as $slide)
+                                <div class="w-full shrink-0">
+                                    <div class="grid gap-5 md:grid-cols-2">
+                                        @foreach($slide as $certificate)
+                                            @php
+                                                $seed = ($certificate->id ?? '') . '|' . ($certificate->title ?? '');
+                                                $themeIndex = intval(sprintf('%u', crc32($seed))) % count($certificateThemes);
+                                                $cardTheme = $certificateThemes[$themeIndex];
+                                            @endphp
+                                            <article class="group relative overflow-hidden rounded-3xl border p-6 shadow-[0_14px_38px_rgba(15,23,42,0.1)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(15,23,42,0.14)] {{ $cardTheme }}">
+                                                <div class="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-white/75 blur-2xl"></div>
+                                                <div class="pointer-events-none absolute -bottom-12 -left-10 h-24 w-24 rounded-full bg-white/70 blur-2xl"></div>
+
+                                                <div class="relative z-10">
+                                                    <div class="flex items-start justify-between gap-3">
+                                                        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-200/80 bg-white/80 text-cyan-600 dark:border-cyan-900/60 dark:bg-slate-800/70 dark:text-cyan-300">
+                                                            <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true"><path d="M12 2 2 7v6c0 5.55 3.84 10.74 10 12 6.16-1.26 10-6.45 10-12V7L12 2Zm0 2.18 7.5 3.75v5.07c0 4.5-3.01 8.74-7.5 9.9C7.51 21.74 4.5 17.5 4.5 13V7.93L12 4.18Zm-1 5.32v5l4 2 .75-1.23L12.5 13.5V9.5H11Z"/></svg>
+                                                        </span>
+                                                        <span class="rounded-full border border-emerald-200/80 bg-emerald-100/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-300">
+                                                            Verified
+                                                        </span>
+                                                    </div>
+
+                                                    <h3 class="mt-4 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">{{ $certificate->title }}</h3>
+                                                    <p class="mt-1 text-sm font-medium text-slate-700 dark:text-slate-300">{{ $certificate->issuer ?: 'Unknown issuer' }}</p>
+
+                                                    <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                                                        @if($certificate->issued_at)
+                                                            <span class="rounded-full border border-slate-200/80 bg-white/80 px-3 py-1 font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300">Issued {{ optional($certificate->issued_at)->format('M Y') }}</span>
+                                                        @endif
+                                                        @if($certificate->expires_at)
+                                                            <span class="rounded-full border border-slate-200/80 bg-white/80 px-3 py-1 font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300">Expires {{ optional($certificate->expires_at)->format('M Y') }}</span>
+                                                        @endif
+                                                    </div>
+
+                                                    @if($certificate->credential_id)
+                                                        <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                                                            Credential ID:
+                                                            <span class="font-semibold text-slate-600 dark:text-slate-300">{{ $certificate->credential_id }}</span>
+                                                        </p>
+                                                    @endif
+
+                                                    @if($certificate->description)
+                                                        <p class="mt-4 line-clamp-3 break-words text-sm leading-6 text-slate-600 [overflow-wrap:anywhere] dark:text-slate-300">{{ $certificate->description }}</p>
+                                                    @endif
+
+                                                    @if($certificate->credential_url)
+                                                        <a href="{{ $certificate->credential_url }}" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/70 bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-600 transition hover:bg-cyan-500/15 dark:border-cyan-800/70 dark:bg-cyan-950/40 dark:text-cyan-300">
+                                                            View Certificate
+                                                            <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3ZM5 5h6v2H7v10h10v-4h2v6H5V5Z"/></svg>
+                                                        </a>
+                                                    @endif
+                                                </div>
+                                            </article>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    @if($certificateSlides->count() > 1)
+                        <div class="mt-4 flex items-center justify-center gap-2">
+                            @foreach($certificateSlides as $slideIndex => $slide)
+                                <button type="button" @click="active = {{ $slideIndex }}" class="m-0 inline-block h-2.5 appearance-none rounded-full border-0 bg-transparent p-0 align-middle leading-none outline-none transition-all" :class="active === {{ $slideIndex }} ? 'w-8 border-2 border-cyan-500' : 'w-2.5 border border-cyan-300/70 dark:border-cyan-700/70'">
+                                    <span class="sr-only">Slide {{ $slideIndex + 1 }}</span>
+                                </button>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+            @else
+                <div class="rounded-2xl border border-dashed border-slate-300 bg-white/70 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-400">
+                    Add certificates from admin Timeline tab.
+                </div>
+            @endif
+        </div>
+    </section>
 @endsection

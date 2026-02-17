@@ -100,6 +100,46 @@
                 </div>
             </article>
         </div>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
+            <div class="mb-4 flex items-center justify-between">
+                <h3 class="text-xl font-semibold text-slate-900">Certificates</h3>
+                <button type="button" @click="resetCertificate" class="ios-btn-secondary">New</button>
+            </div>
+
+            <form class="space-y-3" @submit.prevent="saveCertificate">
+                <input v-model="certificateForm.title" placeholder="Certificate Title" class="ios-input w-full">
+                <input v-model="certificateForm.issuer" placeholder="Issuer (e.g. Coursera, Google)" class="ios-input w-full">
+                <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+                    <input v-model="certificateForm.issued_at" type="date" class="ios-input">
+                    <input v-model="certificateForm.expires_at" type="date" class="ios-input">
+                    <input v-model="certificateForm.sort_order" type="number" min="0" placeholder="Sort Order" class="ios-input">
+                </div>
+                <input v-model="certificateForm.credential_id" placeholder="Credential ID (optional)" class="ios-input w-full">
+                <input v-model="certificateForm.credential_url" placeholder="Credential URL (optional)" class="ios-input w-full">
+                <textarea v-model="certificateForm.description" rows="4" placeholder="Description (optional)" class="ios-input w-full"></textarea>
+
+                <button class="ios-btn-primary w-full sm:w-auto">
+                    {{ certificateForm.id ? 'Update' : 'Create' }} Certificate
+                </button>
+            </form>
+
+            <div class="mt-6 space-y-3">
+                <div v-for="item in certificates" :key="item.id" class="rounded-2xl border border-slate-200/80 bg-white p-4">
+                    <h4 class="font-semibold text-slate-900">{{ item.title }}</h4>
+                    <p class="text-sm text-slate-500">
+                        {{ item.issuer || 'Unknown issuer' }}
+                        <span v-if="item.issued_at"> - {{ formatMonthYear(item.issued_at) }}</span>
+                        <span v-if="item.expires_at"> to {{ formatMonthYear(item.expires_at) }}</span>
+                    </p>
+                    <p v-if="item.credential_id" class="mt-1 text-xs text-slate-500">Credential ID: {{ item.credential_id }}</p>
+                    <div class="mt-3 flex gap-2">
+                        <button @click="editCertificate(item)" class="ios-btn-secondary">Edit</button>
+                        <button @click="removeCertificate(item.id)" class="ios-btn-danger">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </article>
     </section>
 </template>
 
@@ -111,6 +151,7 @@ import '@vueup/vue-quill/dist/vue-quill.snow.css';
 
 const experiences = ref([]);
 const educations = ref([]);
+const certificates = ref([]);
 
 const initialExperience = {
     id: null,
@@ -135,8 +176,21 @@ const initialEducation = {
     description: '',
 };
 
+const initialCertificate = {
+    id: null,
+    title: '',
+    issuer: '',
+    issued_at: '',
+    expires_at: '',
+    credential_id: '',
+    credential_url: '',
+    description: '',
+    sort_order: 0,
+};
+
 const experienceForm = ref({ ...initialExperience });
 const educationForm = ref({ ...initialEducation });
+const certificateForm = ref({ ...initialCertificate });
 const experienceEditorKey = ref(0);
 const educationEditorKey = ref(0);
 
@@ -184,13 +238,15 @@ const formatTimelinePeriod = (startDate, endDate, isCurrent) => {
 };
 
 const load = async () => {
-    const [expRes, eduRes] = await Promise.all([
+    const [expRes, eduRes, certRes] = await Promise.all([
         api.get('/api/admin/experiences'),
         api.get('/api/admin/educations'),
+        api.get('/api/admin/certificates'),
     ]);
 
     experiences.value = expRes.data;
     educations.value = eduRes.data;
+    certificates.value = certRes.data;
 };
 
 const resetExperience = () => {
@@ -201,6 +257,10 @@ const resetExperience = () => {
 const resetEducation = () => {
     educationForm.value = { ...initialEducation };
     educationEditorKey.value += 1;
+};
+
+const resetCertificate = () => {
+    certificateForm.value = { ...initialCertificate };
 };
 
 const editExperience = (item) => {
@@ -216,6 +276,15 @@ const editEducation = (item) => {
         ...item,
         start_date: normalizeDateInput(item.start_date),
         end_date: normalizeDateInput(item.end_date),
+    };
+};
+
+const editCertificate = (item) => {
+    certificateForm.value = {
+        ...item,
+        issued_at: normalizeDateInput(item.issued_at),
+        expires_at: normalizeDateInput(item.expires_at),
+        sort_order: item.sort_order ?? 0,
     };
 };
 
@@ -241,6 +310,22 @@ const saveEducation = async () => {
     await load();
 };
 
+const saveCertificate = async () => {
+    const payload = {
+        ...certificateForm.value,
+        sort_order: Number(certificateForm.value.sort_order || 0),
+    };
+
+    if (certificateForm.value.id) {
+        await api.put(`/api/admin/certificates/${certificateForm.value.id}`, payload);
+    } else {
+        await api.post('/api/admin/certificates', payload);
+    }
+
+    resetCertificate();
+    await load();
+};
+
 const removeExperience = async (id) => {
     await api.delete(`/api/admin/experiences/${id}`);
     await load();
@@ -248,6 +333,11 @@ const removeExperience = async (id) => {
 
 const removeEducation = async (id) => {
     await api.delete(`/api/admin/educations/${id}`);
+    await load();
+};
+
+const removeCertificate = async (id) => {
+    await api.delete(`/api/admin/certificates/${id}`);
     await load();
 };
 

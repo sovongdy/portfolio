@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             ProfileSeeder::class,
             BlogPostSeeder::class,
             AchievementSeeder::class,
+            CertificateSeeder::class,
         ]);
     }
 }

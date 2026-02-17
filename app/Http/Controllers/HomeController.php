@@ -11,7 +11,7 @@ class HomeController extends Controller
 {
     public function __invoke(): View
     {
-        $profile = Profile::with(['socialLinks', 'experiences', 'educations', 'achievements'])->find(1);
+        $profile = Profile::with(['socialLinks', 'experiences', 'educations', 'achievements', 'certificates'])->find(1);
         $posts = Post::published()->latest('published_at')->limit(12)->get();
         $achievements = Achievement::query()
             ->published()
@@ -54,6 +54,8 @@ class HomeController extends Controller
                 ->values();
         }
 
-        return view('home', compact('profile', 'posts', 'timeline', 'achievements'));
+        $certificates = $profile?->certificates?->values() ?? collect();
+
+        return view('home', compact('profile', 'posts', 'timeline', 'achievements', 'certificates'));
     }
 }
