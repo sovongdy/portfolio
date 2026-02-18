@@ -189,8 +189,6 @@
         </div>
 
         <div class="relative mx-auto mt-10 max-w-5xl">
-            <div class="absolute left-4 top-0 h-full w-px bg-slate-300/70 md:left-1/2"></div>
-
             <div class="space-y-8">
                 @php
                     $timelineThemes = [
@@ -303,7 +301,10 @@
                         </div>
                     </article>
                 @empty
-                    <p class="text-slate-500">Timeline entries will appear here after you add them from admin panel.</p>
+                    <div class="animate-pulse rounded-2xl border border-dashed border-slate-300 bg-white/70 p-4 dark:border-slate-700 dark:bg-slate-900/60">
+                        <div class="h-3 w-40 rounded bg-slate-200 dark:bg-slate-700"></div>
+                        <div class="mt-2 h-3 w-64 rounded bg-slate-200 dark:bg-slate-700"></div>
+                    </div>
                 @endforelse
             </div>
         </div>
@@ -333,6 +334,9 @@
                         active: 0,
                         total: {{ $certificateSlides->count() }},
                         timer: null,
+                        modalOpen: false,
+                        modalUrl: '',
+                        modalTitle: '',
                         start() {
                             if (this.total <= 1) return;
                             this.timer = setInterval(() => this.next(), 6000);
@@ -345,14 +349,23 @@
                         },
                         prev() {
                             this.active = (this.active - 1 + this.total) % this.total;
+                        },
+                        openModal(url, title) {
+                            this.modalUrl = url || '';
+                            this.modalTitle = title || 'Certificate';
+                            this.modalOpen = true;
+                        },
+                        closeModal() {
+                            this.modalOpen = false;
                         }
                     }"
                     x-init="start()"
                     @mouseenter="stop()"
                     @mouseleave="start()"
+                    @keydown.escape.window="closeModal()"
                     class="relative"
                 >
-                    <div class="overflow-hidden">
+                    <div class="overflow-hidden py-4">
                         <div class="flex transition-transform duration-500 ease-out" :style="`transform: translateX(-${active * 100}%);`">
                             @foreach($certificateSlides as $slide)
                                 <div class="w-full shrink-0">
@@ -400,11 +413,17 @@
                                                         <p class="mt-4 line-clamp-3 break-words text-sm leading-6 text-slate-600 [overflow-wrap:anywhere] dark:text-slate-300">{{ $certificate->description }}</p>
                                                     @endif
 
-                                                    @if($certificate->credential_url)
-                                                        <a href="{{ $certificate->credential_url }}" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/70 bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-600 transition hover:bg-cyan-500/15 dark:border-cyan-800/70 dark:bg-cyan-950/40 dark:text-cyan-300">
+                                                    @if($certificate->certificate_image_url || $certificate->credential_url)
+                                                        <button
+                                                            type="button"
+                                                            data-url="{{ $certificate->certificate_image_url ?: $certificate->credential_url }}"
+                                                            data-title="{{ $certificate->title }}"
+                                                            @click.prevent="openModal($el.dataset.url, $el.dataset.title)"
+                                                            class="mt-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/70 bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-600 transition hover:bg-cyan-500/15 dark:border-cyan-800/70 dark:bg-cyan-950/40 dark:text-cyan-300"
+                                                        >
                                                             View Certificate
                                                             <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3ZM5 5h6v2H7v10h10v-4h2v6H5V5Z"/></svg>
-                                                        </a>
+                                                        </button>
                                                     @endif
                                                 </div>
                                             </article>
@@ -418,22 +437,46 @@
                     @if($certificateSlides->count() > 1)
                         <div class="mt-4 flex items-center justify-center gap-2">
                             @foreach($certificateSlides as $slideIndex => $slide)
-                                <button type="button" @click="active = {{ $slideIndex }}" class="m-0 inline-block h-2.5 appearance-none rounded-full border-0 bg-transparent p-0 align-middle leading-none outline-none transition-all" :class="active === {{ $slideIndex }} ? 'w-8 border-2 border-cyan-500' : 'w-2.5 border border-cyan-300/70 dark:border-cyan-700/70'">
+                                <button type="button" @click="active = {{ $slideIndex }}" class="m-0 inline-flex h-3 w-3 appearance-none items-center justify-center rounded-full bg-transparent p-0 align-middle leading-none outline-none ring-0 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60" :class="active === {{ $slideIndex }} ? 'w-8 border-2 border-cyan-500' : 'border border-cyan-500/70 opacity-80 dark:border-cyan-400/70'" style="background: transparent !important;">
                                     <span class="sr-only">Slide {{ $slideIndex + 1 }}</span>
                                 </button>
                             @endforeach
                         </div>
                     @endif
+
+                    <div
+                        x-cloak
+                        x-show="modalOpen"
+                        x-transition.opacity
+                        class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/75 p-4"
+                        @click.self="closeModal()"
+                    >
+                        <div class="w-full max-w-4xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+                            <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-700">
+                                <h4 class="truncate pr-4 text-sm font-semibold text-slate-900 dark:text-slate-100" x-text="modalTitle"></h4>
+                                <button type="button" @click="closeModal()" class="rounded-lg border border-slate-300 px-2 py-1 text-sm font-semibold text-slate-600 hover:bg-slate-100 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800">X</button>
+                            </div>
+                            <div class="max-h-[75vh] overflow-auto bg-slate-100 p-3 dark:bg-slate-950">
+                                <img :src="modalUrl" :alt="modalTitle" class="mx-auto h-auto max-h-[70vh] w-full rounded-xl object-contain">
+                            </div>
+                        </div>
+                    </div>
                 </div>
             @else
-                <div class="rounded-2xl border border-dashed border-slate-300 bg-white/70 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-400">
+                <div class="animate-pulse rounded-2xl border border-dashed border-slate-300 bg-white/70 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-400">
                     Add certificates from admin Timeline tab.
                 </div>
             @endif
         </div>
     </section>
 
-    <section id="achievement" data-section="achievement" class="scroll-mt-32 mt-20">
+    <section
+        id="achievement"
+        data-section="achievement"
+        class="scroll-mt-32 mt-20"
+        x-data="{ loadingPulse: document.readyState !== 'complete' }"
+        x-init="if (loadingPulse) { window.addEventListener('load', () => { loadingPulse = false }, { once: true }); setTimeout(() => { loadingPulse = false }, 8000); }"
+    >
         @php
             $achievementItems = $achievements->take(6)->values();
             $featuredAchievement = $achievementItems->first();
@@ -451,7 +494,7 @@
 
                 @if($featuredAchievement)
                     <div class="mt-8 grid gap-5 lg:grid-cols-5">
-                        <article class="relative overflow-hidden rounded-3xl border border-white/20 bg-white/10 p-6 backdrop-blur-xl lg:col-span-3">
+                        <article :class="loadingPulse ? 'animate-pulse' : ''" class="relative overflow-hidden rounded-3xl border border-white/20 bg-white/10 p-6 backdrop-blur-xl lg:col-span-3">
                             <div class="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-cyan-300/20 blur-2xl"></div>
                             <p class="text-xs uppercase tracking-[0.18em] text-cyan-100/80">Featured Achivement</p>
                             <h3 class="mt-3 text-2xl font-bold tracking-tight">{{ $featuredAchievement->title }}</h3>
@@ -469,7 +512,7 @@
 
                         <div class="grid gap-4 lg:col-span-2">
                             @forelse($otherAchievements as $achievement)
-                                <article class="rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-lg">
+                                <article :class="loadingPulse ? 'animate-pulse' : ''" class="rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-lg">
                                     <p class="text-[11px] uppercase tracking-[0.14em] text-cyan-100/80">Achivement</p>
                                     <h4 class="mt-1 text-base font-semibold leading-snug">{{ $achievement->title }}</h4>
                                     @if($achievement->achieved_at)
@@ -480,14 +523,14 @@
                                     @endif
                                 </article>
                             @empty
-                                <article class="rounded-2xl border border-dashed border-white/30 bg-white/5 p-4 text-sm text-slate-200/80">
+                                <article class="animate-pulse rounded-2xl border border-dashed border-white/30 bg-white/5 p-4 text-sm text-slate-200/80">
                                     Add more achivements from admin to fill this showcase.
                                 </article>
                             @endforelse
                         </div>
                     </div>
                 @else
-                    <div class="mt-8 rounded-2xl border border-dashed border-white/30 bg-white/5 p-6 text-sm text-slate-200/85">
+                    <div class="mt-8 animate-pulse rounded-2xl border border-dashed border-white/30 bg-white/5 p-6 text-sm text-slate-200/85">
                         Add published achivements from admin to show them here.
                     </div>
                 @endif
@@ -495,7 +538,13 @@
         </div>
     </section>
 
-    <section id="blog" data-section="blog" class="scroll-mt-32 mt-20">
+    <section
+        id="blog"
+        data-section="blog"
+        class="scroll-mt-32 mt-20"
+        x-data="{ loadingPulse: document.readyState !== 'complete' }"
+        x-init="if (loadingPulse) { window.addEventListener('load', () => { loadingPulse = false }, { once: true }); setTimeout(() => { loadingPulse = false }, 8000); }"
+    >
         <div class="mx-auto max-w-3xl rounded-3xl p-8 text-center backdrop-blur-xl">
             <h2 class="text-4xl font-extrabold tracking-tight">Blog</h2>
             <p class="mt-4 text-lg text-slate-700">Thoughts, notes, and lessons from my work.</p>
@@ -517,7 +566,7 @@
                     $themeIndex = intval(sprintf('%u', crc32($seed))) % count($blogThemes);
                     $blogCardTheme = $blogThemes[$themeIndex];
                 @endphp
-                <article class="relative overflow-hidden rounded-3xl border p-5 shadow-[0_10px_30px_rgba(15,23,42,0.08)] backdrop-blur-xl {{ $blogCardTheme }} transition-transform duration-300 hover:shadow-xl hover:-translate-y-1">
+                <article :class="loadingPulse ? 'animate-pulse' : ''" class="relative overflow-hidden rounded-3xl border p-5 shadow-[0_10px_30px_rgba(15,23,42,0.08)] backdrop-blur-xl {{ $blogCardTheme }} transition-transform duration-300 hover:shadow-xl hover:-translate-y-1">
                     <div class="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-white/70 blur-2xl"></div>
                     <div class="pointer-events-none absolute -bottom-8 -left-8 h-20 w-20 rounded-full bg-white/60 blur-2xl"></div>
                     <p class="text-xs uppercase tracking-[0.16em] text-slate-500">{{ optional($post->published_at)->format('M d, Y') }}</p>
@@ -526,7 +575,9 @@
                     <a href="{{ route('blog.show', $post) }}" class="mt-4 inline-block text-sm font-medium text-slate-800 hover:text-black">Read article</a>
                 </article>
             @empty
-                <p class="text-slate-500">No published posts yet.</p>
+                <div class="animate-pulse rounded-2xl border border-dashed border-slate-300 bg-white/70 p-4 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-400">
+                    No published posts yet.
+                </div>
             @endforelse
         </div>
     </section>

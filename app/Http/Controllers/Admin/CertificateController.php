@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Certificate;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class CertificateController extends Controller
 {
@@ -25,9 +26,16 @@ class CertificateController extends Controller
             'expires_at' => ['nullable', 'date', 'after_or_equal:issued_at'],
             'credential_id' => ['nullable', 'string', 'max:255'],
             'credential_url' => ['nullable', 'url', 'max:2048'],
+            'certificate_image_url' => ['nullable', 'url', 'max:2048'],
+            'certificate_image_file' => ['nullable', 'image', 'max:4096'],
             'description' => ['nullable', 'string'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
+
+        if ($request->hasFile('certificate_image_file')) {
+            $path = $request->file('certificate_image_file')->store('certificates', 'public');
+            $validated['certificate_image_url'] = Storage::url($path);
+        }
 
         $certificate = Certificate::create([
             ...$validated,
@@ -53,9 +61,16 @@ class CertificateController extends Controller
             'expires_at' => ['nullable', 'date', 'after_or_equal:issued_at'],
             'credential_id' => ['nullable', 'string', 'max:255'],
             'credential_url' => ['nullable', 'url', 'max:2048'],
+            'certificate_image_url' => ['nullable', 'url', 'max:2048'],
+            'certificate_image_file' => ['nullable', 'image', 'max:4096'],
             'description' => ['nullable', 'string'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
+
+        if ($request->hasFile('certificate_image_file')) {
+            $path = $request->file('certificate_image_file')->store('certificates', 'public');
+            $validated['certificate_image_url'] = Storage::url($path);
+        }
 
         $certificate->update([
             ...$validated,
@@ -82,4 +97,3 @@ class CertificateController extends Controller
         return strip_tags($description, '<p><br><strong><b><em><i><ul><ol><li><a><h3>');
     }
 }
-

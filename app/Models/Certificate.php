@@ -18,6 +18,7 @@ class Certificate extends Model
         'expires_at',
         'credential_id',
         'credential_url',
+        'certificate_image_url',
         'description',
         'sort_order',
     ];
@@ -35,4 +36,3 @@ class Certificate extends Model
         return $this->belongsTo(Profile::class);
     }
 }
-

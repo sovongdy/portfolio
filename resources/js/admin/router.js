@@ -4,6 +4,7 @@ import ProfileEdit from './views/ProfileEdit.vue';
 import TimelineEdit from './views/TimelineEdit.vue';
 import PostsEdit from './views/PostsEdit.vue';
 import AchievementsEdit from './views/AchievementsEdit.vue';
+import UsersEdit from './views/UsersEdit.vue';
 
 const routes = [
     { path: '/', name: 'dashboard', component: Dashboard },
@@ -11,6 +12,7 @@ const routes = [
     { path: '/timeline', name: 'timeline', component: TimelineEdit },
     { path: '/posts', name: 'posts', component: PostsEdit },
     { path: '/achivement', name: 'achivement', component: AchievementsEdit },
+    { path: '/users', name: 'users', component: UsersEdit },
 ];
 
 export default createRouter({

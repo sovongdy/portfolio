@@ -117,6 +117,18 @@
                 </div>
                 <input v-model="certificateForm.credential_id" placeholder="Credential ID (optional)" class="ios-input w-full">
                 <input v-model="certificateForm.credential_url" placeholder="Credential URL (optional)" class="ios-input w-full">
+                <input v-model="certificateForm.certificate_image_url" placeholder="Certificate Image URL (optional)" class="ios-input w-full">
+                <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                    <label class="mb-1 block text-sm font-medium text-slate-700">Certificate Image Upload</label>
+                    <input
+                        ref="certificateImageInput"
+                        type="file"
+                        accept="image/*"
+                        @change="onCertificateImageChange"
+                        class="ios-input w-full file:mr-3 file:rounded-xl file:border-0 file:bg-slate-900 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white"
+                    >
+                    <p class="mt-1 text-xs text-slate-500">Upload image (max 4MB).</p>
+                </div>
                 <textarea v-model="certificateForm.description" rows="4" placeholder="Description (optional)" class="ios-input w-full"></textarea>
 
                 <button class="ios-btn-primary w-full sm:w-auto">
@@ -133,6 +145,7 @@
                         <span v-if="item.expires_at"> to {{ formatMonthYear(item.expires_at) }}</span>
                     </p>
                     <p v-if="item.credential_id" class="mt-1 text-xs text-slate-500">Credential ID: {{ item.credential_id }}</p>
+                    <p v-if="item.certificate_image_url" class="mt-1 text-xs text-cyan-600">Image attached</p>
                     <div class="mt-3 flex gap-2">
                         <button @click="editCertificate(item)" class="ios-btn-secondary">Edit</button>
                         <button @click="removeCertificate(item.id)" class="ios-btn-danger">Delete</button>
@@ -184,6 +197,7 @@ const initialCertificate = {
     expires_at: '',
     credential_id: '',
     credential_url: '',
+    certificate_image_url: '',
     description: '',
     sort_order: 0,
 };
@@ -191,6 +205,8 @@ const initialCertificate = {
 const experienceForm = ref({ ...initialExperience });
 const educationForm = ref({ ...initialEducation });
 const certificateForm = ref({ ...initialCertificate });
+const certificateImageFile = ref(null);
+const certificateImageInput = ref(null);
 const experienceEditorKey = ref(0);
 const educationEditorKey = ref(0);
 
@@ -261,6 +277,10 @@ const resetEducation = () => {
 
 const resetCertificate = () => {
     certificateForm.value = { ...initialCertificate };
+    certificateImageFile.value = null;
+    if (certificateImageInput.value) {
+        certificateImageInput.value.value = '';
+    }
 };
 
 const editExperience = (item) => {
@@ -286,6 +306,14 @@ const editCertificate = (item) => {
         expires_at: normalizeDateInput(item.expires_at),
         sort_order: item.sort_order ?? 0,
     };
+    certificateImageFile.value = null;
+    if (certificateImageInput.value) {
+        certificateImageInput.value.value = '';
+    }
+};
+
+const onCertificateImageChange = (event) => {
+    certificateImageFile.value = event.target.files?.[0] ?? null;
 };
 
 const saveExperience = async () => {
@@ -311,15 +339,32 @@ const saveEducation = async () => {
 };
 
 const saveCertificate = async () => {
-    const payload = {
-        ...certificateForm.value,
-        sort_order: Number(certificateForm.value.sort_order || 0),
-    };
+    const formData = new FormData();
+    const isUpdate = Boolean(certificateForm.value.id);
+    if (isUpdate) {
+        formData.append('_method', 'PUT');
+    }
+    formData.append('title', certificateForm.value.title ?? '');
+    formData.append('issuer', certificateForm.value.issuer ?? '');
+    formData.append('issued_at', certificateForm.value.issued_at ?? '');
+    formData.append('expires_at', certificateForm.value.expires_at ?? '');
+    formData.append('credential_id', certificateForm.value.credential_id ?? '');
+    formData.append('credential_url', certificateForm.value.credential_url ?? '');
+    formData.append('certificate_image_url', certificateForm.value.certificate_image_url ?? '');
+    formData.append('description', certificateForm.value.description ?? '');
+    formData.append('sort_order', String(Number(certificateForm.value.sort_order || 0)));
+    if (certificateImageFile.value) {
+        formData.append('certificate_image_file', certificateImageFile.value);
+    }
 
-    if (certificateForm.value.id) {
-        await api.put(`/api/admin/certificates/${certificateForm.value.id}`, payload);
+    if (isUpdate) {
+        await api.post(`/api/admin/certificates/${certificateForm.value.id}`, formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+        });
     } else {
-        await api.post('/api/admin/certificates', payload);
+        await api.post('/api/admin/certificates', formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+        });
     }
 
     resetCertificate();
