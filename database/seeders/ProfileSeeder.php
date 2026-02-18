@@ -13,8 +13,8 @@ class ProfileSeeder extends Seeder
         $profile = Profile::updateOrCreate(
             ['id' => 1],
             [
-                'name' => 'Your Name',
-                'date_of_birth' => '1998-01-01',
+                'name' => 'Moun Sovongdy',
+                'date_of_birth' => '2001-Feb-16',
                 'place_of_birth' => 'Phnom Penh, Cambodia',
                 'current_address' => 'Phnom Penh, Cambodia',
                 'marital_status' => 'Single',
@@ -22,10 +22,10 @@ class ProfileSeeder extends Seeder
                 'headline' => 'Full-Stack Engineer',
                 'status' => 'Open to opportunities',
                 'location' => 'Phnom Penh, Cambodia',
-                'bio' => 'Write a short bio about your background, impact, and strengths.',
-                'email' => 'you@example.com',
-                'phone' => '+855 12 345 678',
-                'logo_url' => '/images/logo.png',
+                'bio' => 'I’m a Full Stack Developer with experience in building modern web and mobile applications. I work with HTML, CSS, Tailwind CSS, JavaScript, Vue.js, Laravel, Flutter, MySQL, and Firebase to create clean, efficient, and user-friendly solutions.',
+                'email' => 'sovongdy.m@gmail.com',
+                'phone' => '(011|098) 425 717 ',
+                'logo_url' => '/images/moun_sovongdy_blog.png',
             ]
         );
 
@@ -39,6 +39,7 @@ class ProfileSeeder extends Seeder
             ['platform' => 'WhatsApp', 'url' => 'https://wa.me/85512345678'],
             ['platform' => 'TikTok', 'url' => 'https://www.tiktok.com/@yourname'],
             ['platform' => 'GitHub', 'url' => 'https://github.com/yourname'],
+            ['platform' => 'YouTube', 'url' => 'https://www.youtube.com/channel/yourname'],
         ];
 
         foreach ($defaultLinks as $index => $link) {
