@@ -578,7 +578,7 @@
                 <div class="animate-pulse rounded-2xl border border-dashed border-slate-300 bg-white/70 p-4 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-400">
                     No published posts yet.
                 </div>
-            @endforelse
+               @endforelse
         </div>
     </section>
 @endsection
