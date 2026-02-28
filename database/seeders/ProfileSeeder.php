@@ -15,8 +15,8 @@ class ProfileSeeder extends Seeder
             [
                 'name' => 'Moun Sovongdy',
                 'date_of_birth' => '2001-Feb-16',
-                'place_of_birth' => 'Phnom Penh, Cambodia',
-                'current_address' => 'Phnom Penh, Cambodia',
+                'place_of_birth' => 'Trapeng Veng, Srayov, Steong Sen,Kampong Thom, Cambodia',
+                'current_address' => 'Sambur, Dangkao, Dangkao, Phnom Penh, Cambodia',
                 'marital_status' => 'Single',
                 'gender' => 'Male',
                 'headline' => 'Full-Stack Engineer',

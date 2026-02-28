@@ -2,7 +2,7 @@
     <section class="space-y-6">
         <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Content Studio</p>
-            <h2 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Post Manager</h2>
+            <h2 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Blog Manager</h2>
             <p class="mt-2 text-sm text-slate-600">Create drafts or publish articles for your blog.</p>
         </div>
 
@@ -33,14 +33,14 @@
                         <input v-model="form.published_at" type="datetime-local" class="ios-input">
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button class="ios-btn-primary">{{ form.id ? 'Update' : 'Create' }} Post</button>
+                        <button class="ios-btn-primary">{{ form.id ? 'Update' : 'Create' }} Blog</button>
                         <button v-if="form.id" type="button" @click="resetForm" class="ios-btn-secondary">Cancel Edit</button>
                     </div>
                 </form>
             </article>
 
             <article class="xl:col-span-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
-                <h3 class="mb-4 text-lg font-semibold text-slate-900">All Posts</h3>
+                <h3 class="mb-4 text-lg font-semibold text-slate-900">All Blogs</h3>
                 <div class="space-y-3">
                     <div v-for="post in posts" :key="post.id" class="rounded-2xl border border-slate-200/80 bg-white p-4">
                         <h4 class="font-semibold text-slate-900">{{ post.title }}</h4>

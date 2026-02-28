@@ -120,7 +120,7 @@ const navItems = [
     { label: 'Dashboard', to: '/', icon: 'M3 13h8V3H3v10Zm10 8h8v-6h-8v6ZM3 21h8v-6H3v6Zm10-10h8V3h-8v8Z' },
     { label: 'Profile', to: '/profile', icon: 'M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.4 0-8 2-8 4.5V21h16v-2.5c0-2.5-3.6-4.5-8-4.5Z' },
     { label: 'Timeline', to: '/timeline', icon: 'M5 4h14v2H5V4Zm0 7h9v2H5v-2Zm0 7h14v2H5v-2Zm11-7h3v3h-3v-3Z' },
-    { label: 'Posts', to: '/posts', icon: 'M5 3h14a2 2 0 0 1 2 2v14l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2Z' },
+    { label: 'Blog', to: '/posts', icon: 'M5 3h14a2 2 0 0 1 2 2v14l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2Z' },
     { label: 'Achivement', to: '/achivement', icon: 'm12 2 2.9 5.9 6.5 1-4.7 4.6 1.1 6.5L12 17l-5.8 3 1.1-6.5L2.6 9l6.5-1L12 2Z' },
     { label: 'Users', to: '/users', icon: 'M16 11c1.66 0 3-1.79 3-4s-1.34-4-3-4-3 1.79-3 4 1.34 4 3 4ZM8 11c1.66 0 3-1.79 3-4S9.66 3 8 3 5 4.79 5 7s1.34 4 3 4Zm0 2c-2.67 0-8 1.34-8 4v2h10v-2c0-1.03.39-1.95 1.02-2.74C10.13 13.46 8.9 13 8 13Zm8 0c-.9 0-2.13.46-3.02 1.26.63.79 1.02 1.71 1.02 2.74v2h10v-2c0-2.66-5.33-4-8-4Z' },
 ];

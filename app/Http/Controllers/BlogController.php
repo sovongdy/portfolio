@@ -8,14 +8,6 @@ use Illuminate\Contracts\View\View;
 
 class BlogController extends Controller
 {
-    public function index(): View
-    {
-        $profile = Profile::find(1);
-        $posts = Post::published()->latest('published_at')->paginate(9);
-
-        return view('blog.index', compact('profile', 'posts'));
-    }
-
     public function show(Post $post): View
     {
         abort_unless(

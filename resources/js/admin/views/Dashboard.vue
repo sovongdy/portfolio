@@ -54,7 +54,7 @@
             <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <h3 class="text-lg font-bold text-slate-900">Quick Access</h3>
                 <div class="mt-4 grid grid-cols-2 gap-3">
-                    <RouterLink to="/posts" class="rounded-xl border border-slate-200 p-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Posts</RouterLink>
+                    <RouterLink to="/posts" class="rounded-xl border border-slate-200 p-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Blog</RouterLink>
                     <RouterLink to="/achivement" class="rounded-xl border border-slate-200 p-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Achivements</RouterLink>
                     <RouterLink to="/timeline" class="rounded-xl border border-slate-200 p-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Timeline</RouterLink>
                     <RouterLink to="/profile" class="rounded-xl border border-slate-200 p-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Profile</RouterLink>
@@ -78,7 +78,7 @@ const stats = reactive({
 });
 
 const cards = [
-    { key: 'posts', label: "Today's Posts", icon: 'M5 3h14a2 2 0 0 1 2 2v14l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2Z' },
+    { key: 'posts', label: "Blog Posts", icon: 'M5 3h14a2 2 0 0 1 2 2v14l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2Z' },
     { key: 'published_posts', label: "Today's Users", icon: 'M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.4 0-8 2-8 4.5V21h16v-2.5c0-2.5-3.6-4.5-8-4.5Z' },
     { key: 'achievements', label: 'New Clients', icon: 'm12 2 2.9 5.9 6.5 1-4.7 4.6 1.1 6.5L12 17l-5.8 3 1.1-6.5L2.6 9l6.5-1L12 2Z' },
     { key: 'experiences', label: 'Sales', icon: 'M4 19h16v2H4v-2Zm2-2V9h3v8H6Zm5 0V5h3v12h-3Zm5 0v-6h3v6h-3Z' },
@@ -93,7 +93,7 @@ const chartRows = computed(() => {
     const mapPercent = (value) => Math.round((value / total) * 100);
 
     return [
-        { label: 'Posts', value: stats.posts, percent: mapPercent(stats.posts) },
+        { label: 'Blog', value: stats.posts, percent: mapPercent(stats.posts) },
         { label: 'Published', value: stats.published_posts, percent: mapPercent(stats.published_posts) },
         { label: 'Experiences', value: stats.experiences, percent: mapPercent(stats.experiences) },
         { label: 'Educations', value: stats.educations, percent: mapPercent(stats.educations) },

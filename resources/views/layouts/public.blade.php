@@ -18,6 +18,9 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
         <style>
+            [x-cloak] {
+                display: none !important;
+            }
             .dark [class*="bg-white/"] {
                 background-color: rgb(15 23 42 / 0.72) !important;
             }
@@ -43,8 +46,8 @@
             <div class="absolute bottom-16 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-indigo-200/30 blur-3xl dark:bg-indigo-500/15"></div>
         </div>
 
-        <div class="min-h-screen">
-            <header class="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+        <div class="min-h-screen px-6">
+            <header class="fixed inset-x-0 top-4 z-50 flex justify-center px-6">
                 <nav
                     x-data="{
                         mobileOpen: false,
@@ -140,7 +143,7 @@
                         x-show="mobileOpen"
                         x-cloak
                         @click.outside="mobileOpen = false"
-                        class="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 rounded-2xl border border-white/70 bg-white/90 p-3 shadow-[0_12px_35px_rgba(15,23,42,0.16)] backdrop-blur-xl dark:border-slate-700 dark:bg-slate-900/95 md:hidden"
+                        class="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_12px_35px_rgba(15,23,42,0.16)] dark:border-slate-700 dark:bg-slate-950 md:hidden"
                     >
                         <div class="flex flex-col gap-2 text-sm font-medium">
                             <button
@@ -150,26 +153,26 @@
                             >
                                 <span x-text="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"></span>
                             </button>
-                            <a href="{{ request()->routeIs('home') ? '#home' : route('home') . '#home' }}" data-nav-target="home" @click="mobileOpen = false" class="js-nav-tab rounded-xl px-3 py-2 text-slate-700 hover:bg-white dark:text-slate-200 dark:hover:bg-slate-800">Home</a>
-                            <a href="{{ request()->routeIs('home') ? '#resume' : route('home') . '#resume' }}" data-nav-target="resume" @click="mobileOpen = false" class="js-nav-tab rounded-xl px-3 py-2 text-slate-700 hover:bg-white dark:text-slate-200 dark:hover:bg-slate-800">Resume</a>
-                            <a href="{{ request()->routeIs('home') ? '#achievement' : route('home') . '#achievement' }}" data-nav-target="achievement" @click="mobileOpen = false" class="js-nav-tab rounded-xl px-3 py-2 text-slate-700 hover:bg-white dark:text-slate-200 dark:hover:bg-slate-800">Achivement</a>
-                            <a href="{{ request()->routeIs('home') ? '#blog' : route('home') . '#blog' }}" data-nav-target="blog" @click="mobileOpen = false" class="js-nav-tab rounded-xl px-3 py-2 text-slate-700 hover:bg-white dark:text-slate-200 dark:hover:bg-slate-800">Blog</a>
+                            <a href="{{ request()->routeIs('home') ? '#home' : route('home') . '#home' }}" data-nav-target="home" @click="mobileOpen = false" class="js-nav-tab rounded-xl px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800/90">Home</a>
+                            <a href="{{ request()->routeIs('home') ? '#resume' : route('home') . '#resume' }}" data-nav-target="resume" @click="mobileOpen = false" class="js-nav-tab rounded-xl px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800/90">Resume</a>
+                            <a href="{{ request()->routeIs('home') ? '#achievement' : route('home') . '#achievement' }}" data-nav-target="achievement" @click="mobileOpen = false" class="js-nav-tab rounded-xl px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800/90">Achivement</a>
+                            <a href="{{ request()->routeIs('home') ? '#blog' : route('home') . '#blog' }}" data-nav-target="blog" @click="mobileOpen = false" class="js-nav-tab rounded-xl px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800/90">Blog</a>
                             @auth
-                                <a href="{{ route('admin') }}" @click="mobileOpen = false" class="rounded-xl px-3 py-2 text-slate-700 hover:bg-white dark:text-slate-200 dark:hover:bg-slate-800">Admin</a>
+                                <a href="{{ route('admin') }}" @click="mobileOpen = false" class="rounded-xl px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800/90">Admin</a>
                             @else
-                                <a href="{{ route('login') }}" @click="mobileOpen = false" class="rounded-xl px-3 py-2 text-slate-700 hover:bg-white dark:text-slate-200 dark:hover:bg-slate-800">Login</a>
+                                <a href="{{ route('login') }}" @click="mobileOpen = false" class="rounded-xl px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800/90">Login</a>
                             @endauth
                         </div>
                     </div>
                 </nav>
             </header>
 
-            <main class="mx-auto max-w-6xl px-6 pb-28 pt-32 md:pt-36">
+            <main class="mx-auto max-w-6xl pb-28 pt-32 md:pt-36">
                 @yield('content')
             </main>
         </div>
 
-        <footer class="fixed inset-x-0 bottom-2 z-40 flex justify-center px-2 md:bottom-4 md:px-4">
+        <footer class="fixed inset-x-0 bottom-2 z-40 flex justify-center px-6 md:bottom-4 md:px-4">
             <div class="flex w-full max-w-3xl items-center justify-center rounded-2xl border border-white/70 bg-white/65 px-3 py-2 shadow-[0_10px_40px_rgba(15,23,42,0.14)] backdrop-blur-xl dark:border-slate-700 dark:bg-slate-900/80 md:px-6 md:py-3">
                 <div class="flex w-full flex-nowrap items-center justify-start gap-2 overflow-x-auto whitespace-nowrap px-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:justify-center md:gap-3">
                     @foreach(($profile?->socialLinks ?? []) as $link)
@@ -265,4 +268,3 @@
         </footer>
     </body>
 </html>
-
