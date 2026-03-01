@@ -101,9 +101,9 @@ const chartRows = computed(() => {
     ];
 });
 
-onMounted(async () => {
-    const { data } = await api.get('/api/admin/dashboard');
-    Object.assign(stats, data.counts);
-});
+// onMounted(async () => {
+//     const { data } = await api.get('/api/admin/dashboard');
+//     Object.assign(stats, data.counts);
+// });
 </script>
 
