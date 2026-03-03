@@ -55,7 +55,7 @@
                 <h3 class="text-lg font-bold text-slate-900">Quick Access</h3>
                 <div class="mt-4 grid grid-cols-2 gap-3">
                     <RouterLink to="/posts" class="rounded-xl border border-slate-200 p-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Blog</RouterLink>
-                    <RouterLink to="/achivement" class="rounded-xl border border-slate-200 p-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Achivements</RouterLink>
+                    <RouterLink to="/achievement" class="rounded-xl border border-slate-200 p-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Achievements</RouterLink>
                     <RouterLink to="/timeline" class="rounded-xl border border-slate-200 p-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Timeline</RouterLink>
                     <RouterLink to="/profile" class="rounded-xl border border-slate-200 p-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Profile</RouterLink>
                 </div>
@@ -65,9 +65,8 @@
 </template>
 
 <script setup>
-import { computed, onMounted, reactive } from 'vue';
+import { computed, reactive } from 'vue';
 import { RouterLink } from 'vue-router';
-import api from '../api';
 
 const stats = reactive({
     experiences: 0,
@@ -100,10 +99,4 @@ const chartRows = computed(() => {
         { label: 'Achievements', value: stats.achievements, percent: mapPercent(stats.achievements) },
     ];
 });
-
-// onMounted(async () => {
-//     const { data } = await api.get('/api/admin/dashboard');
-//     Object.assign(stats, data.counts);
-// });
 </script>
-

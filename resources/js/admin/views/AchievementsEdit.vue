@@ -2,8 +2,8 @@
     <section class="space-y-6">
         <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Highlights</p>
-            <h2 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Achivement Manager</h2>
-            <p class="mt-2 text-sm text-slate-600">Create and manage project achivements for public pages.</p>
+            <h2 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Achievement Manager</h2>
+            <p class="mt-2 text-sm text-slate-600">Create and manage project achievements for public pages.</p>
         </div>
 
         <div class="grid gap-6 xl:grid-cols-5">
@@ -24,14 +24,14 @@
                         </select>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button class="ios-btn-primary">{{ form.id ? 'Update' : 'Create' }} Achivement</button>
+                        <button class="ios-btn-primary">{{ form.id ? 'Update' : 'Create' }} Achievement</button>
                         <button v-if="form.id" type="button" @click="resetForm" class="ios-btn-secondary">Cancel Edit</button>
                     </div>
                 </form>
             </article>
 
             <article class="xl:col-span-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
-                <h3 class="mb-4 text-lg font-semibold text-slate-900">All Achivements</h3>
+                <h3 class="mb-4 text-lg font-semibold text-slate-900">All Achievements</h3>
                 <div class="space-y-3">
                     <div v-for="item in achievements" :key="item.id" class="rounded-2xl border border-slate-200/80 bg-white p-4">
                         <h4 class="font-semibold text-slate-900">{{ item.title }}</h4>

@@ -11,7 +11,8 @@ const routes = [
     { path: '/profile', name: 'profile', component: ProfileEdit },
     { path: '/timeline', name: 'timeline', component: TimelineEdit },
     { path: '/posts', name: 'posts', component: PostsEdit },
-    { path: '/achivement', name: 'achivement', component: AchievementsEdit },
+    { path: '/achievement', name: 'achievement', component: AchievementsEdit },
+    { path: '/achivement', redirect: '/achievement' },
     { path: '/users', name: 'users', component: UsersEdit },
 ];
 

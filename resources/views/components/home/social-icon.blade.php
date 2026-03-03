@@ -1,0 +1,66 @@
+@props([
+    'link',
+])
+
+@php
+    $platform = strtolower(trim($link->platform ?? ''));
+    $isGithub = str_contains($platform, 'github');
+    $isLinkedin = str_contains($platform, 'linkedin');
+    $isTelegram = str_contains($platform, 'telegram') || $platform === 'tg';
+    $isFacebook = str_contains($platform, 'facebook') || $platform === 'fb';
+    $isInstagram = str_contains($platform, 'instagram') || str_contains($platform, 'intragram') || $platform === 'ig';
+    $isThreads = str_contains($platform, 'threads') || str_contains($platform, 'threate') || str_contains($platform, 'thread');
+    $isX = $platform === 'x' || str_contains($platform, 'twitter') || str_contains($platform, 'x.com');
+    $isWhatsapp = str_contains($platform, 'whatsapp') || str_contains($platform, 'wa');
+    $isTiktok = str_contains($platform, 'tiktok') || str_contains($platform, 'tik tok');
+    $isYoutube = str_contains($platform, 'youtube') || str_contains($platform, 'yt');
+
+    $iconBadgeClass = match (true) {
+        $isFacebook => 'bg-[#1877F2]',
+        $isInstagram => 'bg-gradient-to-br from-[#F58529] via-[#DD2A7B] to-[#8134AF]',
+        $isLinkedin => 'bg-[#0A66C2]',
+        $isThreads => 'bg-black',
+        $isX => 'bg-black',
+        $isTelegram => 'bg-[#229ED9]',
+        $isWhatsapp => 'bg-[#25D366]',
+        $isTiktok => 'bg-black',
+        $isYoutube => 'bg-[#FF0000]',
+        $isGithub => 'bg-[#24292F]',
+        default => 'bg-slate-600',
+    };
+@endphp
+
+<a
+    href="{{ $link->url }}"
+    target="_blank"
+    rel="noopener"
+    aria-label="{{ $link->platform }}"
+    title="{{ $link->platform }}"
+    class="inline-flex h-10 w-10 items-center justify-center rounded-full transition hover:-translate-y-0.5 md:h-12 md:w-12"
+>
+    <span class="inline-flex h-8 w-8 items-center justify-center rounded-full shadow-sm md:h-9 md:w-9 {{ $iconBadgeClass }}">
+        @if($isGithub)
+            <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current text-white" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.162 19.487c.5.093.683-.212.683-.475 0-.237-.009-.865-.013-1.697-2.782.6-3.369-1.323-3.369-1.323-.455-1.145-1.11-1.45-1.11-1.45-.909-.61.07-.598.07-.598 1.004.07 1.532 1.017 1.532 1.017.892 1.514 2.341 1.077 2.91.824.092-.637.35-1.077.637-1.325-2.221-.249-4.556-1.094-4.556-4.87 0-1.075.39-1.954 1.03-2.643-.104-.249-.447-1.252.098-2.61 0 0 .84-.264 2.75 1.01a9.62 9.62 0 0 1 5 0c1.91-1.274 2.75-1.01 2.75-1.01.545 1.358.202 2.361.098 2.61.64.689 1.03 1.568 1.03 2.643 0 3.786-2.34 4.618-4.57 4.863.36.307.68.91.68 1.835 0 1.325-.013 2.393-.013 2.718 0 .264.182.572.69.474A10 10 0 0 0 12 2Z"/></svg>
+        @elseif($isLinkedin)
+            <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current text-white" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.49 6A2.5 2.5 0 1 1 4.98 3.5ZM.5 8h4v13h-4V8Zm7 0h3.82v1.78h.05c.53-1 1.84-2.06 3.78-2.06 4.04 0 4.79 2.58 4.79 5.93V21h-4v-6.39c0-1.52-.03-3.47-2.17-3.47-2.18 0-2.51 1.66-2.51 3.36V21h-4V8Z"/></svg>
+        @elseif($isTelegram)
+            <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current text-white" aria-hidden="true"><path d="M9.04 15.47 8.66 20.8c.55 0 .79-.24 1.08-.53l2.59-2.42 5.37 3.85c.98.53 1.67.25 1.93-.88l3.49-16.03h.01c.31-1.42-.53-1.98-1.49-1.63L1.25 10.8c-1.39.53-1.37 1.28-.24 1.62l5.2 1.58L18.3 6.64c.57-.36 1.09-.16.66.2"/></svg>
+        @elseif($isFacebook)
+            <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current text-white" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.5-3.88 3.78-3.88 1.1 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12Z"/></svg>
+        @elseif($isInstagram)
+            <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current text-white" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm8.5 1.75h-8.5A4 4 0 0 0 3.75 7.75v8.5a4 4 0 0 0 4 4h8.5a4 4 0 0 0 4-4v-8.5a4 4 0 0 0-4-4Zm-4.25 3.5a4.75 4.75 0 1 1 0 9.5 4.75 4.75 0 0 1 0-9.5Zm0 1.75a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-2a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
+        @elseif($isThreads)
+            <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current text-white" aria-hidden="true"><path d="M14.98 10.72c-.22-1.34-1.16-2.2-2.73-2.45-2.24-.35-4.3.64-5.15 2.46-.66 1.43-.6 3.33.17 4.81.76 1.46 2.16 2.47 3.9 2.8 2.2.42 4.6-.3 5.83-1.76.8-.94 1.06-2.1.76-3.34-.2-.84-.62-1.55-1.23-2.05.08-.25.12-.51.12-.77 0-2.87-2.2-4.99-5.22-4.99-2.92 0-5.24 2.15-5.24 5.1 0 2.9 2.24 5.1 5.21 5.1 1.62 0 2.7-.63 3.21-1.86.2-.48.27-1.02.2-1.56-.66.03-1.38.18-2.06.45-.8.32-1.55.8-2.06 1.36-.7.76-.96 1.68-.73 2.58.25.96 1.02 1.67 2.12 1.95 1.3.32 2.56.03 3.46-.8.85-.8 1.24-1.98 1.08-3.3-.12-.99-.52-1.86-1.14-2.52Zm-2.25 7.1c-.66.58-1.58.78-2.54.54-.47-.12-.77-.38-.85-.69-.08-.32.04-.72.34-1.05.34-.38.88-.73 1.47-.97.48-.2.98-.31 1.44-.35.04.87-.21 1.57-.86 2.14Z"/></svg>
+        @elseif($isX)
+            <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current text-white" aria-hidden="true"><path d="M18.9 2H22l-6.78 7.76L23.2 22h-6.26l-4.9-6.75L6.12 22H3l7.25-8.3L.8 2h6.35l4.43 6.1L18.9 2Zm-1.1 18.1h1.73L6.2 3.82H4.38L17.8 20.1Z"/></svg>
+        @elseif($isWhatsapp)
+            <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current text-white" aria-hidden="true"><path d="M20.52 3.48A11.84 11.84 0 0 0 12.05 0C5.56 0 .29 5.27.29 11.76c0 2.07.54 4.09 1.56 5.86L0 24l6.57-1.72a11.72 11.72 0 0 0 5.48 1.4h.01c6.48 0 11.76-5.27 11.76-11.76 0-3.14-1.22-6.09-3.3-8.44ZM12.06 21.7h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.22-3.9 1.03 1.04-3.8-.24-.39a9.78 9.78 0 0 1-1.5-5.19c0-5.4 4.4-9.8 9.8-9.8 2.62 0 5.08 1.02 6.93 2.88a9.73 9.73 0 0 1 2.87 6.92c0 5.4-4.4 9.8-9.79 9.8Zm5.37-7.35c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.69.15-.2.3-.78.98-.95 1.18-.17.2-.35.23-.64.08-.3-.15-1.25-.46-2.37-1.46-.87-.78-1.46-1.74-1.63-2.03-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.69-1.66-.95-2.28-.25-.6-.5-.5-.69-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5 0 1.48 1.08 2.9 1.23 3.1.15.2 2.12 3.23 5.14 4.53.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+        @elseif($isTiktok)
+            <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current text-white" aria-hidden="true"><path d="M14.5 2h2.73a4.68 4.68 0 0 0 3.27 3.27V8a7.45 7.45 0 0 1-3.27-.76v6.1A6.34 6.34 0 1 1 10.9 7v2.83a3.51 3.51 0 1 0 2.77 3.43V2h.83Z"/></svg>
+        @elseif($isYoutube)
+            <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current text-white" aria-hidden="true"><path d="M23 12s0-3.1-.4-4.6a2.9 2.9 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.5.4a2.9 2.9 0 0 0-2.1 2.1C1 8.9 1 12 1 12s0 3.1.4 4.6a2.9 2.9 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.5-.4a2.9 2.9 0 0 0 2.1-2.1c.4-1.5.4-4.6.4-4.6ZM10 15.5V8.5l6 3.5-6 3.5Z"/></svg>
+        @else
+            <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current text-white" aria-hidden="true"><path d="M3 12a9 9 0 1 1 18 0 9 9 0 0 1-18 0Zm9-5a1 1 0 0 0-1 1v4.586l-1.293-1.293a1 1 0 1 0-1.414 1.414l3 3a1 1 0 0 0 1.414 0l3-3a1 1 0 0 0-1.414-1.414L13 12.586V8a1 1 0 0 0-1-1Z"/></svg>
+        @endif
+    </span>
+</a>
