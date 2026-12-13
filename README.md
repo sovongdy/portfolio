@@ -100,6 +100,34 @@ Only the first field in each example is required. Use a relative path or a full 
 
 If a section shows a loading error, check the named JSON file for missing quotes, brackets or commas. The browser console shows the error. Use `[]` to hide Certificates, Achievements or Blog, including any corresponding menu link. Add entries and refresh to show the section again.
 
-## Publish
+## Deploy to Cloudflare Workers
 
-Publish **only the contents of public/** to a clean static hosting directory. Keep the repository root and any local configuration files private. Use index.html as the directory index. The blog and resume directories redirect visitors to the corresponding homepage sections. If replacing a previous deployment, remove the previous application from the web root so its old endpoints are no longer served.
+The existing Worker is `portfolio` and its custom domain is [sovongdy.moun.live](https://sovongdy.moun.live/). [wrangler.jsonc](wrangler.jsonc) serves only `public/`. No server code or build command is needed. Keep the working directory at the repository root.
+
+All data in `public/data/` is downloadable, including personal details and sample entries. Review these files before each release. Keep the repository root, `.env` and local dependencies outside the asset directory.
+
+### Preview and validate
+
+Run these commands from the repository root with Node.js and npm installed. The local preview listens at http://127.0.0.1:8787/. Stop it with Ctrl+C before the dry run.
+
+```sh
+npx --yes wrangler@4.173.1 dev --local
+npx --yes wrangler@4.173.1 deploy --dry-run
+```
+
+### Publish when ready
+
+For a Git-connected Worker, use `main` as the production branch, leave the build command blank and use `npx --yes wrangler@4.173.1 deploy` as the deploy command. For manual deployment, sign in to the account that owns the existing Worker with `npx --yes wrangler@4.173.1 login`, then run the deploy command from the repository root. Check the Worker name and domain before publishing.
+
+After deployment, verify the homepage, `/resume/`, `/blog/`, `/sitemap.xml` and `/data/profile.json`. Check that a missing page returns HTTP 404. The homepage metadata in `public/index.html` and sitemap in `public/sitemap.xml` are static. Update them when the public profile or indexable pages change.
+
+### Optional static archive
+
+To recreate the asset-only ZIP on macOS or Linux, run the following from the repository root. The archive places `index.html` at its root. The Wrangler configuration stays in the repository.
+
+```sh
+mkdir -p dist
+(cd public && zip -r -FS ../dist/sovongdy.moun.live.zip . -x '.*' '*/.*')
+```
+
+See Cloudflare’s [static assets guide](https://developers.cloudflare.com/workers/static-assets/get-started/) and [custom domain settings](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).

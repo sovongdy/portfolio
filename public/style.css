@@ -399,3 +399,5 @@ figure { display: flex; flex-direction: column; gap: .75rem; }
 }
 html:has(#social:not([hidden])) { scroll-padding-bottom: calc(7rem + env(safe-area-inset-bottom)); }
 main:has(+ #social:not([hidden])) { padding-bottom: calc(7rem + env(safe-area-inset-bottom)); }
+
+main > .panel > a { color: var(--accent); }

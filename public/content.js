@@ -41,7 +41,7 @@ function renderProfile(profile) {
     renderFooter(profile.socialLinks);
     if (postId) return;
     if (!profile?.name) throw new Error('Missing profile name');
-    document.title = profile.name + ' | Home';
+    document.title = [profile.name, profile.headline].filter(Boolean).join(' | ');
     document.querySelector('meta[name="description"]').content =
         [profile.headline, profile.location].filter(Boolean).join(' · ');
     document.querySelector('.brand img').alt = profile.name;
@@ -334,6 +334,11 @@ function renderPost(item) {
     post.append(intro);
     document.querySelector('main').append(post);
     if (!item) return;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    canonical.href = new URL('?post=' + encodeURIComponent(postKey(item)), canonical.href).href;
+    document.querySelector('meta[property="og:url"]').content = canonical.href;
+    document.querySelector('meta[property="og:title"]').content = title;
+    document.querySelector('meta[property="og:type"]').content = 'article';
 
     const body = articleBody(item.content || '');
     post.append(body);
@@ -346,6 +351,7 @@ function renderPost(item) {
     intro.append(meta);
     const excerpt = item.description || item.excerpt;
     document.querySelector('meta[name="description"]').content = excerpt || title;
+    document.querySelector('meta[property="og:description"]').content = excerpt || title;
     if (excerpt) intro.append(element('p', excerpt));
     addLink(body, item.url, item.linkText);
     const gallery = element('div', '');

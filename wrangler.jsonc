@@ -1,0 +1,12 @@
+{
+    "$schema": "https://unpkg.com/wrangler@4.173.1/config-schema.json",
+    "name": "portfolio",
+    "compatibility_date": "2026-12-01",
+    "assets": {
+        "directory": "./public",
+        "not_found_handling": "404-page"
+    },
+    "routes": [
+        { "pattern": "sovongdy.moun.live", "custom_domain": true }
+    ]
+}

@@ -10,6 +10,7 @@ root.dataset.theme = theme;
 
 document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.querySelector('#theme');
+    if (!toggle) return;
     toggle.setAttribute('aria-pressed', String(theme === 'dark'));
     toggle.addEventListener('click', () => {
         theme = theme === 'dark' ? 'light' : 'dark';
