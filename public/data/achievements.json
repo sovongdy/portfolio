@@ -1,0 +1,7 @@
+[
+    {
+        "title": "Static portfolio with editable content",
+        "date": "December 2026",
+        "description": "Converted this portfolio from Laravel and MySQL to a static site. Each section now loads from a JSON file, so I can update my résumé without editing HTML."
+    }
+]

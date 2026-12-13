@@ -1,66 +1,105 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Moun Sovongdy’s portfolio
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+From the project folder, start a local preview.
 
-## About Laravel
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory public
+```
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Open http://127.0.0.1:8000/ and press Ctrl+C in the terminal to stop the server. Browsers need HTTP to load these JSON files. Opening index.html directly will show a reminder. The site needs JavaScript and static hosting. No build step, database or admin login is required.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Update your portfolio
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Edit the files in [public/data](public/data), save and refresh your browser. All six files are public. Only include information you want visitors to see.
 
-## Learning Laravel
+Edit the existing fields in [profile.json](public/data/profile.json). Clear an optional field with `""` to hide it. Keep `name` filled in. Put a portrait in `public/images/` and set `"photo": "images/portrait.jpg"`.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+The fixed footer uses `socialLinks` in `profile.json`. Enter a full public URL for each platform. Each icon opens in a new tab. A blank or invalid URL opens the platform homepage. Use `null` or remove the key to hide one icon. Set `socialLinks` to `{}` to hide the footer.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+The other files contain lists. Replace the initial `[]` with the matching example below and edit the sample text. To add another entry, copy an object from `{` through `}` and separate the objects with a comma. Keep one pair of square brackets around the entire list. The timeline combines work and education, newest start first. Use a year like `2025` or a month like `2025-06` for `startYear`. Other sections follow file order. Use double quotes and omit the comma after the last item.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### [education.json](public/data/education.json)
 
-## Laravel Sponsors
+```json
+[
+    {
+        "degree": "Bachelor of Computer Science",
+        "school": "University Name",
+        "startYear": "2019",
+        "endYear": "2023",
+        "location": "Phnom Penh, Cambodia"
+    }
+]
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### [experience.json](public/data/experience.json)
 
-### Premium Partners
+```json
+[
+    {
+        "role": "Full-Stack Developer",
+        "company": "Company Name",
+        "startYear": "2023",
+        "endYear": "Present",
+        "location": "Phnom Penh, Cambodia",
+        "description": "Developing web and mobile applications."
+    },
+    {
+        "role": "Intern",
+        "company": "Previous Company",
+        "startYear": "2022",
+        "endYear": "2023"
+    }
+]
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+### [certificates.json](public/data/certificates.json)
 
-## Contributing
+```json
+[
+    {
+        "title": "Certificate Name",
+        "issuer": "Training Provider",
+        "date": "March 2024",
+        "url": "https://example.com/certificate",
+        "linkText": "View certificate"
+    }
+]
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### [achievements.json](public/data/achievements.json)
 
-## Code of Conduct
+```json
+[
+    {
+        "title": "Project Name",
+        "date": "2025",
+        "description": "Describe your contribution and the result."
+    }
+]
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### [blog.json](public/data/blog.json)
 
-## Security Vulnerabilities
+```json
+[
+    {
+        "title": "My first post",
+        "date": "March 2025",
+        "description": "A short introduction.",
+        "content": "First paragraph.\n\nSecond paragraph."
+    }
+]
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Only the first field in each example is required. Use a relative path or a full HTTPS address for `url`. Set `linkText` to customize the link.
 
-## License
+- Certificates appear in pairs. With three or more entries the carousel rotates every six seconds. Use the dots to switch slides. Hover, keyboard focus, or reduced motion pauses rotation. Set `image` to a file like `images/certificate.jpg` for an enlarged preview. Optional fields include `credentialId`, `expires`, and `verified`. Only set `"verified": true` for a verified credential.
+- Achievements show up to six entries. The first is featured with its description. The others show the title, date and optional link.
+- Blog cards open a full article when `content` is present. Use plain text with `\n` for line breaks or basic HTML for paragraphs, headings (`h2` and `h3`), lists, quotes, links and emphasis. Add a unique `slug` such as `my-first-post` for a stable link like `?post=my-first-post`. Without a slug the title is used. Add `images` as a list of up to seven image paths for a gallery. To link directly to an external article, supply `url` and omit `content`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+If a section shows a loading error, check the named JSON file for missing quotes, brackets or commas. The browser console shows the error. Use `[]` to hide Certificates, Achievements or Blog, including any corresponding menu link. Add entries and refresh to show the section again.
+
+## Publish
+
+Publish **only the contents of public/** to a clean static hosting directory. Keep the repository root and any local configuration files private. Use index.html as the directory index. The blog and resume directories redirect visitors to the corresponding homepage sections. If replacing a previous deployment, remove the previous application from the web root so its old endpoints are no longer served.

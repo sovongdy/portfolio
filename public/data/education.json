@@ -1,0 +1,18 @@
+[
+    {
+        "degree": "Bachelor of Computer Science",
+        "school": "Example University",
+        "startYear": "2019",
+        "endYear": "2023",
+        "location": "Phnom Penh, Cambodia",
+        "description": "Studied web development and database design. Built a library checkout app for the final project."
+    },
+    {
+        "degree": "Bachelor of Networking",
+        "school": "Example University",
+        "startYear": "2019",
+        "endYear": "2023",
+        "location": "Phnom Penh, Cambodia",
+        "description": "Studied web development and database design. Built a library checkout app for the final project."
+    }
+]

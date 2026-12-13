@@ -1,0 +1,18 @@
+[
+    {
+        "role": "Full-Stack Developer",
+        "company": "Example Software",
+        "startYear": "2023",
+        "endYear": "Present",
+        "location": "Phnom Penh, Cambodia",
+        "description": "Build order tracking screens with Vue.js and connect them to a Laravel API."
+    },
+    {
+        "role": "Web Development Intern",
+        "company": "Example Studio",
+        "startYear": "2022",
+        "endYear": "2023",
+        "location": "Phnom Penh, Cambodia",
+        "description": "Built responsive landing pages and tested forms on mobile devices."
+    }
+]

@@ -1,0 +1,21 @@
+{
+    "name": "Moun Sovongdy",
+    "headline": "Full-Stack Engineer",
+    "status": "Open to opportunities",
+    "location": "Phnom Penh, Cambodia",
+    "bio": "I'm a Full Stack Developer with experience in building modern web and mobile applications. I work with HTML, CSS, Tailwind CSS, JavaScript, Vue.js, Laravel, Flutter, MySQL, and Firebase to create clean, efficient, and user-friendly solutions.",
+    "dateOfBirth": "16-Feb-2001",
+    "maritalStatus": "Single",
+    "gender": "Male",
+    "placeOfBirth": "Trapeng Veng, Srayov, Steong Sen, Kampong Thom, Cambodia",
+    "currentAddress": "Sambur, Dangkao, Dangkao, Phnom Penh, Cambodia",
+    "photo": "images/profile-placeholder.svg",
+    "socialLinks": {
+        "facebook": "",
+        "instagram": "",
+        "youtube": "",
+        "telegram": "",
+        "whatsapp": "",
+        "github": "https://github.com/sovongdy"
+    }
+}
